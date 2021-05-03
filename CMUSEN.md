@@ -125,74 +125,13 @@ settings using the options listed below.
 |                              |                                                                                                            | 1/YES/TRUE – variable simulation time step.                                                                                     |
 | **MAX\_PART\_MOVE**          | Distance \[m\]                                                                                             | The maximum allowable movement of particles per time step. Is used if **VARIABLE\_TIME\_STEP** is enabled.                      |
 | **STEP\_INC\_FACTOR**        | Factor                                                                                                     | Factor to increase the simulation time step. Is used if **VARIABLE\_TIME\_STEP** is enabled.                                    |
-
-\|**SELECTIVE\_SAVING\_P** \|0/1 0/1 0/1 <br/>0/1 0/1 0/1 \|Select the
-particle properties that will be saved in the result file.
-<ol>
-<li>
-Angular velocity
-</li>
-<li>
-Coordinates
-</li>
-<li>
-Force
-</li>
-<li>
-Orientation
-</li>
-<li>
-Velocity
-</li>
-<li>
-Stress
-</li>
-</ol>
-
-\|**SELECTIVE\_SAVING\_TW** \|0/1 0/1 0/1 \|Select the wall properties
-that will be saved in the result file.
-<ol>
-<li>
-Coordinates
-</li>
-<li>
-Force
-</li>
-<li>
-Velocity
-</li>
-</ol>
-
-\|**SELECTIVE\_SAVING\_SB** \|0/1 0/1 0/1 \|Select the solid bond
-properties that will be saved in the result file.
-<ol>
-<li>
-Force
-</li>
-<li>
-Tangential overlap
-</li>
-<li>
-Total torque
-</li>
-</ol>
-
-\|**SELECTIVE\_SAVING\_LB** \|0/1 \|Select the liquid bridge properties
-that will be saved in the result file.
-<ol>
-<li>
-Force
-</li>
-</ol>
-
-\|**MATERIAL\_PROPERTY** \|Property CompoundKey Value \|Possible
-properties: DENSITY, DYNAMIC\_VISCOSITY, YOUNG\_MODULUS,
-NORMAL\_STRENGTH, TANGENTIAL\_STRENGTH, POISSON\_RATIO, SURFACE\_ENERGY,
-ATOMIC\_VOLUME, SURFACE\_TENSION, TIME\_THERM\_EXP\_COEFF,
-YIELD\_STRENGTH \|\|\|\|\|\| \|**INTERACTION\_PROPERTY** \|Property
-CompoundKey1 CompoundKey2 Value \|Possible properties:
-RESTITUTION\_COEFFICIENT, SLIDING\_FRICTION, ROLLING\_FRICTION
-\|\|\|\|\|\|
+| **SELECTIVE\_SAVING\_P** | 0/1 0/1 0/1 <br/>0/1 0/1 0/1 | Select the particle properties that will be saved in the result file.<ol><li>Angular velocity</li><li>Coordinates</li><li>Force</li><li>Orientation</li><li>Velocity</li><li>Stress</li></ol>
+| **SELECTIVE\_SAVING\_TW** | 0/1 0/1 0/1 | Select the wall properties that will be saved in the result file.<ol><li>Coordinates</li><li>Force</li><li>Velocity</i></ol>
+| **SELECTIVE\_SAVING\_SB** |0/1 0/1 0/1 |Select the solid bond properties that will be saved in the result file.<ol><li>Force</li><li>Tangential overlap</li><li>Total torque</li></ol>
+|**SELECTIVE\_SAVING\_LB** |0/1 |Select the liquid bridge properties that will be saved in the result file.<ol><li>Force</li></ol>
+|**MATERIAL\_PROPERTY** |Property CompoundKey Value |Possible properties: , DENSITY, DYNAMIC\_VISCOSITY, YOUNG\_MODULUS, NORMAL\_STRENGTH, TANGENTIAL\_STRENGTH, POISSON\_RATIO, SURFACE\_ENERGY, ATOMIC\_VOLUME, SURFACE\_TENSION, TIME\_THERM\_EXP\_COEFF, YIELD\_STRENGTH 
+|**INTERACTION\_PROPERTY** |Property CompoundKey1 CompoundKey2 Value |Possible properties:</br>RESTITUTION\_COEFFICIENT, SLIDING\_FRICTION, ROLLING\_FRICTION
+|
 
 The input parameter for SELECTIVE\_SAVING\_… identifiers must contain a
 binary sequence, where each symbol means whether the corresponding
@@ -252,73 +191,10 @@ file.
 
 | Identifier | Value | Comments |
 |------------|-------|----------|
-
-\| **POSTPROCESS** \| **GeometriesAnalyzer** Variable,Variable,(…)
-Geometry \[Filename\] \|
-<ul>
-<li>
-Variables (multi): ForceTotal, Distance
-</li>
-<li>
-Geometry: Name or Key
-</li>
-<li>
-Filename: optional, default name is
-RESULTS\_FILE\_VARIABLE\_GEOMETRY.csv
-</li>
-</ul>
-\| \| **POSTPROCESS** \| **BondsAnalyzer** Variable ResultType
-\[Filename\] \|
-<ul>
-<li>
-Variables (single): ForceTotal, BondForce, Diameter, Length,Number,
-VelocityTotal, Deformation, Strain (currently only vector lengths will
-be returned)
-</li>
-<li>
-ResulType: “Average”; “Maximum”;
-“Distribution,MinValue,MaxValue,NumberOfClasses”
-</li>
-<li>
-Filename: optional, default name is
-RESULTS\_FILE\_RESULTTYPE\_PROPERTY.csv
-</li>
-</ul>
-\| \| **POSTPROCESS** \| **ParticlesAnalyzer** Variable ResultType
-\[Filename\] \|
-<ul>
-<li>
-Variables (single): Coordinate, CoordinationNumber, Distance,
-ForceTotal, KineticEnergy, MaxOverlap, Number, PotentialEnergy,
-ResidenceTime, TotalVolume, VelocityTotal, VelocityRotational, Stress
-</li>
-<li>
-ResulType: “Average”; “Maximum”;
-“Distribution,MinValue,MaxValue,NumberOfClasses”
-</li>
-<li>
-Filename: optional, default name is
-RESULTS\_FILE\_RESULTTYPE\_PROPERTY.csv
-</li>
-</ul>
-\| \| **POSTPROCESS** \| **AgglomeratesAnalyzer** Variable ResultType
-\[Filename\] \|
-<ul>
-<li>
-Variables (single): Coordinate, Diameter, Number, BondNumber,
-PartNumber, Orientation, VelocityTotal
-</li>
-<li>
-ResulType: “Average”; “Maximum”;
-“Distribution,MinValue,MaxValue,NumberOfClasses”
-</li>
-<li>
-Filename: optional, default name is
-RESULTS\_FILE\_RESULTTYPE\_PROPERTY.csv
-</li>
-</ul>
-
-\|
+| **POSTPROCESS** | **GeometriesAnalyzer** Variable,Variable,(…) Geometry \[Filename\] | <ul><li>Variables (multi): ForceTotal, Distance</li><li>Geometry: Name or Key</li><li>Filename: optional, default name isRESULTS\_FILE\_VARIABLE\_GEOMETRY.csv</li></ul> | 
+| **POSTPROCESS** | **BondsAnalyzer** Variable ResultType \[Filename\] | <ul><li>Variables (single): ForceTotal, BondForce, Diameter, Length, Number, VelocityTotal, Deformation, Strain (currently only vector lengths will be returned)</li><li>ResulType: “Average”; “Maximum”; “Distribution,MinValue,MaxValue,NumberOfClasses”</li><li>Filename: optional, default name is RESULTS\_FILE\_RESULTTYPE\_PROPERTY.csv </li></ul> | 
+| **POSTPROCESS** | **ParticlesAnalyzer** Variable ResultType \[Filename\] | <ul><li>Variables (single): Coordinate, CoordinationNumber, Distance, ForceTotal, KineticEnergy, MaxOverlap, Number, PotentialEnergy, ResidenceTime, TotalVolume, VelocityTotal, VelocityRotational, Stress</li><li>ResulType: “Average”; “Maximum”; “Distribution,MinValue,MaxValue,NumberOfClasses”</li><li>Filename: optional, default name is RESULTS\_FILE\_RESULTTYPE\_PROPERTY.csv</li></ul> | 
+| **POSTPROCESS** | **AgglomeratesAnalyzer** Variable ResultType \[Filename\] |<ul><li>Variables (single): Coordinate, Diameter, Number, BondNumber, PartNumber, Orientation, VelocityTotal</li><li>ResulType: “Average”; “Maximum”; “Distribution,MinValue,MaxValue,NumberOfClasses”</li><li>Filename: optional, default name is RESULTS\_FILE\_RESULTTYPE\_PROPERTY.csv</li></ul>|
 
 ## Exemplary scripts
 
