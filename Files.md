@@ -267,11 +267,11 @@ Table 2. Description of properties.
     <td>Radius and contact radius of a Sphere</td>
   </tr>
   <tr>
-    <td>ID1, ID2, DIAMETER, INIT_LENGtd</td>
+    <td>ID1, ID2, DIAMETER, INIT_LENGTH</td>
     <td>Unique identifiers of connected particles and diameter of a Solid bond</td>
   </tr>
   <tr>
-    <td>ID1, ID2, DIAMETER, INIT_LENGtd</td>
+    <td>ID1, ID2, DIAMETER, INIT_LENGTH</td>
     <td>Unique identifiers of connected particles and diameter of a Liquid bond</td>
   </tr>
   <tr>
@@ -312,7 +312,7 @@ Table 2. Description of properties.
   </tr>
   <tr>
     <td>TOT_TORQUE</td>
-    <td>Ƭ</td>
+    <td>T</td>
     <td>Total torque</td>
   </tr>
   <tr>
@@ -378,4 +378,4 @@ Table 2. Description of properties.
 
 **Examples:**  
 Several examples of text files are given in the MUSEN installation
-folder at &lt;PathToMUSEN&gt;.
+folder at *PathToMUSEN\\Examples\\InitScenes\\*.
