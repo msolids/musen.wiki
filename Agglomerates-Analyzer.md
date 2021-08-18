@@ -13,12 +13,12 @@ particles (Fig. 1 - Property):
 -   **Coordinate:** distribution of agglomerates according to space
     coordinates. As coordinate center of masses of particles are used.
     Masses of bonds are not considered.
-    ![C= \\frac{1}{M}\\,\\sum\_{i=1}^n m\_i c\_i](https://latex.codecogs.com/png.latex?C%3D%20%5Cfrac%7B1%7D%7BM%7D%5C%2C%5Csum_%7Bi%3D1%7D%5En%20m_i%20c_i "C= \frac{1}{M}\,\sum_{i=1}^n m_i c_i"),
+    ![C= \\frac{1}{M}\\,\\sum\_{i=1}^n m_i c_i](https://latex.codecogs.com/png.latex?C%3D%20%5Cfrac%7B1%7D%7BM%7D%5C%2C%5Csum_%7Bi%3D1%7D%5En%20m_i%20c_i "C= \frac{1}{M}\,\sum_{i=1}^n m_i c_i"),
     where C– resulting coordinate, M – total mass of all particles in
     agglomerate, n – number of particles in agglomerate;
-    ![m\_i](https://latex.codecogs.com/png.latex?m_i "m_i") – mass of a
+    ![m_i](https://latex.codecogs.com/png.latex?m_i "m_i") – mass of a
     single particle;
-    ![c\_i](https://latex.codecogs.com/png.latex?c_i "c_i") – coordinate
+    ![c_i](https://latex.codecogs.com/png.latex?c_i "c_i") – coordinate
     of a single particle.
 -   **Diameter:** distribution of agglomerates according to diameters of
     equivalent sphere. Volumes of particles and bonds are taken into
@@ -33,13 +33,13 @@ particles (Fig. 1 - Property):
     the outermost particles of the agglomerate.
 -   **Velocity total:** distribution of agglomerates according to
     velocities. Velocities of bonds are not considered.
-    ![V= \\frac{1}{M}\\,\\sum\_{i=1}^n m\_i v\_i](https://latex.codecogs.com/png.latex?V%3D%20%5Cfrac%7B1%7D%7BM%7D%5C%2C%5Csum_%7Bi%3D1%7D%5En%20m_i%20v_i "V= \frac{1}{M}\,\sum_{i=1}^n m_i v_i"),
+    ![V= \\frac{1}{M}\\,\\sum\_{i=1}^n m_i v_i](https://latex.codecogs.com/png.latex?V%3D%20%5Cfrac%7B1%7D%7BM%7D%5C%2C%5Csum_%7Bi%3D1%7D%5En%20m_i%20v_i "V= \frac{1}{M}\,\sum_{i=1}^n m_i v_i"),
     where V – resulting velocity, M – total mass of all particles in
     agglomerate, n – number of particles in agglomerate;
-    ![m\_i](https://latex.codecogs.com/png.latex?m_i "m_i") – mass of a
+    ![m_i](https://latex.codecogs.com/png.latex?m_i "m_i") – mass of a
     single particle;
-    ![v\_i](https://latex.codecogs.com/png.latex?v_i "v_i") – velocity
-    of a single particle.
+    ![v_i](https://latex.codecogs.com/png.latex?v_i "v_i") – velocity of
+    a single particle.
 
 Four following results types can be selected (Fig. 1 – Results type):
 

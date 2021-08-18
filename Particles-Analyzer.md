@@ -100,15 +100,15 @@ and ![T\_{TO}](https://latex.codecogs.com/png.latex?T_%7BTO%7D "T_{TO}")
 define the time interval which will be used for analysis. This time
 interval is afterwards divided into classes and positions of particles
 at each time step is analyzed. If center of particle at time point
-![T\_i](https://latex.codecogs.com/png.latex?T_i "T_i") was not situated
+![T_i](https://latex.codecogs.com/png.latex?T_i "T_i") was not situated
 in the analysis volume and at the next time point
 ![T\_{i+1}](https://latex.codecogs.com/png.latex?T_%7Bi%2B1%7D "T_{i+1}")
-it was, then ![T\_i](https://latex.codecogs.com/png.latex?T_i "T_i") is
+it was, then ![T_i](https://latex.codecogs.com/png.latex?T_i "T_i") is
 considered as time of border intersection (Fig. 2). Similarly,
-![T\_j](https://latex.codecogs.com/png.latex?T_j "T_j") will be
+![T_j](https://latex.codecogs.com/png.latex?T_j "T_j") will be
 considered as time when particle leaves analysis volume. The residence
 of particle will be calculated as
-![T\_j - T\_i](https://latex.codecogs.com/png.latex?T_j%20-%20T_i "T_j - T_i").
+![T_j - T_i](https://latex.codecogs.com/png.latex?T_j%20-%20T_i "T_j - T_i").
 Therefore, number of data points has influence on accuracy and should be
 set high enough to avoid analysis error.
 

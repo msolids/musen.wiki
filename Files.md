@@ -139,10 +139,10 @@ Fig. 4: Constraints Tab of the Export as text
 Each line of a text file describes a single object or specific scene
 property and can have the following format:
 
-IDENTIFIER \| OBJ\_ID \| OBJ\_TYPE\_IDENT OBJ\_TYPE \| OBJ\_GEOM\_IDENT
-OBJ\_GEOM \| OBJ\_MATERIAL\_IDENT LOCAL\_MATERIAL\_ID \|
-OBJ\_ACTIVITY\_IDENT OBJECT\_ACTIVITY\| OBJ\_TIME\_IDENT OBJECT\_TIME \|
-OBJ\_COORD\_IDENT OBJECT\_COORD …
+IDENTIFIER \| OBJ_ID \| OBJ_TYPE_IDENT OBJ_TYPE \| OBJ_GEOM_IDENT
+OBJ_GEOM \| OBJ_MATERIAL_IDENT LOCAL_MATERIAL_ID \| OBJ_ACTIVITY_IDENT
+OBJECT_ACTIVITY\| OBJ_TIME_IDENT OBJECT_TIME \| OBJ_COORD_IDENT
+OBJECT_COORD …
 
 Each line starts with one of the following indicators, which define the
 type of information stored in this line. There exist eight possible
@@ -167,20 +167,19 @@ complete information about a particular physical object. This
 information is separated by internal identifiers (marked as blue) and
 for all objects have a similar format:
 
-**Information about a sphere:** 0 \| OBJ\_ID \| 1 1 \| 5 RADIUS
-CONTACT-RADIUS \| 23 LOCAL\_MATERIAL\_ID \| 24 INIT\_ACTIV END\_ACTIV \|
-2 TP\_1\| 12 COORD \| 15 VEL \| 16 ANGL\_VEL \| 18 TOT\_FORCE \| 20
-FORCE \| 31 QUATERNION \| 36 STRESS\_TENSOR \|
+**Information about a sphere:** 0 \| OBJ_ID \| 1 1 \| 5 RADIUS
+CONTACT-RADIUS \| 23 LOCAL_MATERIAL_ID \| 24 INIT_ACTIV END_ACTIV \| 2
+TP_1\| 12 COORD \| 15 VEL \| 16 ANGL_VEL \| 18 TOT_FORCE \| 20 FORCE \|
+31 QUATERNION \| 36 STRESS_TENSOR \|
 
-**Information about a triangular wall:** 0 \| OBJ\_ID \| 1 14 \| 5 \_ \|
-23 LOCAL\_MATERIAL\_ID \|24 INIT\_ACTIV END\_ACTIV \|2 TP\_1 \| 12
-COORD\_V1 \| 15 VEL \| 16 COORD\_V3 \| 18 TOT\_FORCE \| 20 FORCE \| 31
-COORD\_V2 \|
+**Information about a triangular wall:** 0 \| OBJ_ID \| 1 14 \| 5 \_ \|
+23 LOCAL_MATERIAL_ID \|24 INIT_ACTIV END_ACTIV \|2 TP_1 \| 12 COORD_V1
+\| 15 VEL \| 16 COORD_V3 \| 18 TOT_FORCE \| 20 FORCE \| 31 COORD_V2 \|
 
-**Information about a solid bond:** 0 \| OBJ\_ID \| 1 9 \| 5 ID1 ID2
-DIAMETER INIT\_LENGTH \| 23 LOCAL\_MATERIAL\_ID \| 24 INIT\_ACTIV
-END\_ACTIV \|2 TP\_1 \| 12 TOT\_TORQUE 0 0 \| 15 0 0 0 \| 16
-TANG\_OVERLAP \| 18 TOT\_FORCE \| 20 FORCE \| 31 0 0 0 0 \|
+**Information about a solid bond:** 0 \| OBJ_ID \| 1 9 \| 5 ID1 ID2
+DIAMETER INIT_LENGTH \| 23 LOCAL_MATERIAL_ID \| 24 INIT_ACTIV END_ACTIV
+\|2 TP_1 \| 12 TOT_TORQUE 0 0 \| 15 0 0 0 \| 16 TANG_OVERLAP \| 18
+TOT_FORCE \| 20 FORCE \| 31 0 0 0 0 \|
 
 Lines that do not start from 0 describe specific properties of the scene
 and have the following format:
@@ -191,7 +190,7 @@ and have the following format:
 
 **Information about a geometrical object:**
 
-25 \|geometry\_name mass freeMotionX freeMotionY freeMotionZ
+25 \|geometry_name mass freeMotionX freeMotionY freeMotionZ
 
 26 \|Time-dependent velocity properties
 
@@ -211,15 +210,15 @@ Information about contact radius:
 
 **Information about materials:**
 
-32 \| compound\_key compound\_name \| 0 density \| 2 dynamic\_viscosity
-\| 7 young\_modulus \| 8 normal\_strength \| 9 tangential\_strength \|
-10 poisson\_ratio \| 11 surface\_energy \| 12 atomic\_volume \| 13
-surface\_tension \| 14 time\_therm\_exp\_coeff \| 15 yield\_strength \|
+32 \| compound_key compound_name \| 0 density \| 2 dynamic_viscosity \|
+7 young_modulus \| 8 normal_strength \| 9 tangential_strength \| 10
+poisson_ratio \| 11 surface_energy \| 12 atomic_volume \| 13
+surface_tension \| 14 time_therm_exp_coeff \| 15 yield_strength \|
 
-33 \| compound\_key\_1 compound\_key\_2 \| 200 restitution\_coefficient
-\| 201 static\_friction \| 202 rolling\_friction \|
+33 \| compound_key_1 compound_key_2 \| 200 restitution_coefficient \|
+201 static_friction \| 202 rolling_friction \|
 
-34 \| mixture\_key mixture\_name \| number of fraction (0) compound
+34 \| mixture_key mixture_name \| number of fraction (0) compound
 diameter value \| number of fraction (1) compound diameter value \|…
 
 Table 2. Description of properties.
@@ -371,6 +370,12 @@ Table 2. Description of properties.
     <td>TEMPERATURE</td>
     <td>T</td>
     <td>Temperature of particles or solid bonds</td>
+  </tr>
+  <tr>
+    <td>42</td>
+    <td>PRINCIPAL_STRESS</td>
+    <td>X Y Z</td>
+    <td>Principal stress of particles</td>
   </tr>
 </tbody>
 </textarea>

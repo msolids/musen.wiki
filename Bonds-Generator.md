@@ -24,11 +24,11 @@ following parameters should be specified:
 -   **Material:** selection of bond material (from currently opened
     materials database)
 -   **Diameter:** specification of bond diameter. **Diameter of bond
-    ![D\_b](https://latex.codecogs.com/png.latex?D_b "D_b") cannot be
+    ![D_b](https://latex.codecogs.com/png.latex?D_b "D_b") cannot be
     larger than smaller diameter of contact partners**
     ![D\_{p,min}=min\\left\\{ D\_{p1}, D\_{p2}\\right\\}](https://latex.codecogs.com/png.latex?D_%7Bp%2Cmin%7D%3Dmin%5Cleft%5C%7B%20D_%7Bp1%7D%2C%20D_%7Bp2%7D%5Cright%5C%7D "D_{p,min}=min\left\{ D_{p1}, D_{p2}\right\}").
     Therefore, if specified diameter
-    ![D\_b &gt; D\_{p,min}](https://latex.codecogs.com/png.latex?D_b%20%3E%20D_%7Bp%2Cmin%7D "D_b > D_{p,min}")
+    ![D_b > D\_{p,min}](https://latex.codecogs.com/png.latex?D_b%20%3E%20D_%7Bp%2Cmin%7D "D_b > D_{p,min}")
     then for current particles
     ![p1](https://latex.codecogs.com/png.latex?p1 "p1") and
     ![p2](https://latex.codecogs.com/png.latex?p2 "p2") bond diameter
