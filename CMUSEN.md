@@ -4,11 +4,11 @@
 
 ## General information
 
-With the help of ****cmusen**** the command line calculations can be
+With the help of **cmusen** the command line calculations can be
 performed on Windows or Linux. Usage: cmusen -key\[=value\]
 \[-key\[=value\]\] …
 
-<textarea><table>
+<table>
 <thead>
   <tr>
     <th>Key</th>
@@ -52,7 +52,6 @@ performed on Windows or Linux. Usage: cmusen -key\[=value\]
     <td>cmusen -models</td>
   </tr>
 </tbody>
-</textarea>
 </table>
 
 Call **cmusen** without parameters to show help with all the available
@@ -78,7 +77,7 @@ defined in the script.
 | **JOB**         |           | An optional parameter that allows to define several jobs in one script file. If there is only one job, this parameter can be skipped.                                                                                                                                                                                                   |
 | **SOURCE FILE** | Path      | The name of the file to be opened. **Read/write access must be available for this file.**                                                                                                                                                                                                                                               |
 | **RESULT_FILE** | Path      | The output file to which the results will be saved.                                                                                                                                                                                                                                                                                     |
-| **COMPONENT**   | Component | Following components are available:<WRAP> <br/>\* \*\*\*\*SIMULATOR\*\*\*\* <br/>\* \*\*\*\*PACKAGE_GENERATOR\*\*\*\* <br/>\* \*\*\*\*BONDS_GENERATOR\*\*\*\*<br/>\* \*\*\*\*RESULTS_ANALYZER\*\*\*\* <br/>\* \*\*\*\*SNAPSHOT_GENERATOR\*\*\*\* <br/>\* \*\*\*\*EXPORT_TO_TEXT\*\*\*\* <br/>\* \*\*\*\*IMPORT_FROM_TEXT\*\*\*\* <WRAP> |
+| **COMPONENT**   | Component | Following components are available:<WRAP> <br/>**SIMULATOR** <br/>**PACKAGE_GENERATOR** <br/>**BONDS_GENERATOR** <br/>**RESULTS_ANALYZER** <br/>**SNAPSHOT_GENERATOR** <br/>**EXPORT_TO_TEXT** <br/>**IMPORT_FROM_TEXT** <WRAP> |
 
 ## DEM simulation - SIMULATOR component
 
@@ -164,7 +163,7 @@ used. To override some values following options can be applied.
 | **PACK_GEN_INSIDE**     | GeneratorIndex YES/NO                                          | Whether to generate particles inside real geometries                      |
 | **SIMULATOR_TYPE**      | CPU/GPU                                                        | CPU – default simulation using CPU.<br/> GPU – CUDA simulation using GPU. |
 | **VERLET_COEF**         | Value                                                          | Verlet coefficient value.                                                 |
-| **MIXTURE_PROPERTY**    | MixtureIndex FractionIndex CompoundKey Diameter NumberFraction | Changes existing mixtures.                                                |
+| **MIXTURE_PROPERTY**    | MixtureIndex FractionIndex CompoundKey Diameter ContactDiameter NumberFraction | Changes existing mixtures.                                                |
 
 ## Export scene – EXPORT_TO_TEXT and SNAPSHOT_GENERATOR components
 
@@ -259,10 +258,10 @@ be equal to 1.
      PACK_GEN_INSIDE      1 NO
      SIMULATOR_TYPE       CPU
      VERLET_COEF          2
-     MIXTURE_PROPERTY     1 1 CG9ZE5YQBM 1.5e-3 0.4
-     MIXTURE_PROPERTY     1 2 CG9ZE5YQBM 1.8e-3 0.3
-     MIXTURE_PROPERTY     1 3 BWLPWOW76F 1.9e-3 0.2
-     MIXTURE_PROPERTY     1 4 BWLPWOW76F 2.1e-3 0.1
+     MIXTURE_PROPERTY     1 1 CG9ZE5YQBM 1.5e-3 1.5e-3 0.4
+     MIXTURE_PROPERTY     1 2 CG9ZE5YQBM 1.8e-3 1.8e-3 0.3
+     MIXTURE_PROPERTY     1 3 BWLPWOW76F 1.9e-3 1.9e-3 0.2
+     MIXTURE_PROPERTY     1 4 BWLPWOW76F 2.1e-3 2.1e-3 0.1
 
 ## Several jobs in one script
 
