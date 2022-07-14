@@ -13,7 +13,7 @@ particles (Fig. 1 - Property):
 -   **Coordinate:** distribution of agglomerates according to space
     coordinates. As coordinate center of masses of particles are used.
     Masses of bonds are not considered.
-    ![C= \\frac{1}{M}\\,\\sum\_{i=1}^n m_i c_i](https://latex.codecogs.com/png.latex?C%3D%20%5Cfrac%7B1%7D%7BM%7D%5C%2C%5Csum_%7Bi%3D1%7D%5En%20m_i%20c_i "C= \frac{1}{M}\,\sum_{i=1}^n m_i c_i"),
+    ![C= \frac{1}{M}\\,\sum\_{i=1}^n m_i c_i](https://latex.codecogs.com/png.latex?C%3D%20%5Cfrac%7B1%7D%7BM%7D%5C%2C%5Csum_%7Bi%3D1%7D%5En%20m_i%20c_i "C= \frac{1}{M}\,\sum_{i=1}^n m_i c_i"),
     where C– resulting coordinate, M – total mass of all particles in
     agglomerate, n – number of particles in agglomerate;
     ![m_i](https://latex.codecogs.com/png.latex?m_i "m_i") – mass of a
@@ -33,7 +33,7 @@ particles (Fig. 1 - Property):
     the outermost particles of the agglomerate.
 -   **Velocity total:** distribution of agglomerates according to
     velocities. Velocities of bonds are not considered.
-    ![V= \\frac{1}{M}\\,\\sum\_{i=1}^n m_i v_i](https://latex.codecogs.com/png.latex?V%3D%20%5Cfrac%7B1%7D%7BM%7D%5C%2C%5Csum_%7Bi%3D1%7D%5En%20m_i%20v_i "V= \frac{1}{M}\,\sum_{i=1}^n m_i v_i"),
+    ![V= \frac{1}{M}\\,\sum\_{i=1}^n m_i v_i](https://latex.codecogs.com/png.latex?V%3D%20%5Cfrac%7B1%7D%7BM%7D%5C%2C%5Csum_%7Bi%3D1%7D%5En%20m_i%20v_i "V= \frac{1}{M}\,\sum_{i=1}^n m_i v_i"),
     where V – resulting velocity, M – total mass of all particles in
     agglomerate, n – number of particles in agglomerate;
     ![m_i](https://latex.codecogs.com/png.latex?m_i "m_i") – mass of a
@@ -68,11 +68,11 @@ from interval
 starting from
 ![T\_{FROM}](https://latex.codecogs.com/png.latex?T_%7BFROM%7D "T_{FROM}")
 with specified time step
-![\\Delta T](https://latex.codecogs.com/png.latex?%5CDelta%20T "\Delta T").
+![\Delta T](https://latex.codecogs.com/png.latex?%5CDelta%20T "\Delta T").
 For example for initial data
 ![T\_{FROM} = 0\\,s](https://latex.codecogs.com/png.latex?T_%7BFROM%7D%20%3D%200%5C%2Cs "T_{FROM} = 0\,s"),
 ![T\_{TO} = 5\\,s](https://latex.codecogs.com/png.latex?T_%7BTO%7D%20%3D%205%5C%2Cs "T_{TO} = 5\,s"),
-![\\Delta T = 1\\,s](https://latex.codecogs.com/png.latex?%5CDelta%20T%20%3D%201%5C%2Cs "\Delta T = 1\,s"),
+![\Delta T = 1\\,s](https://latex.codecogs.com/png.latex?%5CDelta%20T%20%3D%201%5C%2Cs "\Delta T = 1\,s"),
 the results will be generated for time points
 ![0, 1, 2, 3, 4, 5\\,s](https://latex.codecogs.com/png.latex?0%2C%201%2C%202%2C%203%2C%204%2C%205%5C%2Cs "0, 1, 2, 3, 4, 5\,s").
 To get values for only one specific time point

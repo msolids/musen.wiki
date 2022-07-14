@@ -26,7 +26,7 @@ of solid bonds (Fig. 1 - Property):
     therefore the positive values correspond to the compression,
     negative – to the tension.
 -   **Strain \[%\]:** calculated as
-    ![\\frac{(InitialLength-CurrentLength)}{InitialLength}\\cdot100](https://latex.codecogs.com/png.latex?%5Cfrac%7B%28InitialLength-CurrentLength%29%7D%7BInitialLength%7D%5Ccdot100 "\frac{(InitialLength-CurrentLength)}{InitialLength}\cdot100").
+    ![\frac{(InitialLength-CurrentLength)}{InitialLength}\cdot100](https://latex.codecogs.com/png.latex?%5Cfrac%7B%28InitialLength-CurrentLength%29%7D%7BInitialLength%7D%5Ccdot100 "\frac{(InitialLength-CurrentLength)}{InitialLength}\cdot100").
     Positive values correspond to the compression, negative – to the
     tension
 
@@ -58,11 +58,11 @@ from interval
 starting from
 ![T\_{FROM}](https://latex.codecogs.com/png.latex?T_%7BFROM%7D "T_{FROM}")
 with specified time step
-![\\Delta T](https://latex.codecogs.com/png.latex?%5CDelta%20T "\Delta T").
+![\Delta T](https://latex.codecogs.com/png.latex?%5CDelta%20T "\Delta T").
 For example for initial data
 ![T\_{FROM} = 0\\,s](https://latex.codecogs.com/png.latex?T_%7BFROM%7D%20%3D%200%5C%2Cs "T_{FROM} = 0\,s"),
 ![T\_{TO} = 5\\,s](https://latex.codecogs.com/png.latex?T_%7BTO%7D%20%3D%205%5C%2Cs "T_{TO} = 5\,s"),
-![\\Delta T = 1\\,s](https://latex.codecogs.com/png.latex?%5CDelta%20T%20%3D%201%5C%2Cs "\Delta T = 1\,s"),
+![\Delta T = 1\\,s](https://latex.codecogs.com/png.latex?%5CDelta%20T%20%3D%201%5C%2Cs "\Delta T = 1\,s"),
 the results will be generated for time points
 ![0, 1, 2, 3, 4, 5\\,s](https://latex.codecogs.com/png.latex?0%2C%201%2C%202%2C%203%2C%204%2C%205%5C%2Cs "0, 1, 2, 3, 4, 5\,s").
 To get values for only one specific time point

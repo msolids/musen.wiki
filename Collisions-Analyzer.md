@@ -18,7 +18,7 @@ Property):
     the simulation has been stopped will not be considered;
 -   **Energy:** energy of collision at the time of impact. Is calculated
     as
-    ![E=\\frac{1}{2}mv^2](https://latex.codecogs.com/png.latex?E%3D%5Cfrac%7B1%7D%7B2%7Dmv%5E2 "E=\frac{1}{2}mv^2"),
+    ![E=\frac{1}{2}mv^2](https://latex.codecogs.com/png.latex?E%3D%5Cfrac%7B1%7D%7B2%7Dmv%5E2 "E=\frac{1}{2}mv^2"),
     where ![v](https://latex.codecogs.com/png.latex?v "v") – total
     impact velocity, ![m](https://latex.codecogs.com/png.latex?m "m") –
     average mass of contact partners (for particle-particle collision)
@@ -100,7 +100,7 @@ that is chosen in **Collisions** block:
     for initial data
     ![T\_{FROM} = 0\\,s](https://latex.codecogs.com/png.latex?T_%7BFROM%7D%20%3D%200%5C%2Cs "T_{FROM} = 0\,s"),
     ![T\_{TO} = 2\\,0s](https://latex.codecogs.com/png.latex?T_%7BTO%7D%20%3D%202%5C%2C0s "T_{TO} = 2\,0s"),
-    ![\\Delta T = 1\\,s](https://latex.codecogs.com/png.latex?%5CDelta%20T%20%3D%201%5C%2Cs "\Delta T = 1\,s"),
+    ![\Delta T = 1\\,s](https://latex.codecogs.com/png.latex?%5CDelta%20T%20%3D%201%5C%2Cs "\Delta T = 1\,s"),
     in the first time interval will be considered collisions, which have
     been started between
     ![0](https://latex.codecogs.com/png.latex?0 "0") and
@@ -114,11 +114,11 @@ that is chosen in **Collisions** block:
     starting from
     ![T\_{FROM}](https://latex.codecogs.com/png.latex?T_%7BFROM%7D "T_{FROM}")
     with specified time step
-    ![\\Delta T](https://latex.codecogs.com/png.latex?%5CDelta%20T "\Delta T").
+    ![\Delta T](https://latex.codecogs.com/png.latex?%5CDelta%20T "\Delta T").
     For example for initial data
     ![T\_{FROM} = 0\\,s](https://latex.codecogs.com/png.latex?T_%7BFROM%7D%20%3D%200%5C%2Cs "T_{FROM} = 0\,s"),
     ![T\_{TO} = 5\\,s](https://latex.codecogs.com/png.latex?T_%7BTO%7D%20%3D%205%5C%2Cs "T_{TO} = 5\,s"),
-    ![\\Delta T = 1\\,s](https://latex.codecogs.com/png.latex?%5CDelta%20T%20%3D%201%5C%2Cs "\Delta T = 1\,s"),
+    ![\Delta T = 1\\,s](https://latex.codecogs.com/png.latex?%5CDelta%20T%20%3D%201%5C%2Cs "\Delta T = 1\,s"),
     the results will be generated for time points
     ![0, 1, 2, 3, 4, 5\\,s](https://latex.codecogs.com/png.latex?0%2C%201%2C%202%2C%203%2C%204%2C%205%5C%2Cs "0, 1, 2, 3, 4, 5\,s").
     To get values for only one specific time point

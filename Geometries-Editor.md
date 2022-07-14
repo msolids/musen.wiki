@@ -5,8 +5,8 @@
 The geometries editor allows to add, modify or to define time-dependent
 velocities of geometrical objects. Two types of geometries are available
 in MUSEN: \* real geometries - normal walls, apparatuses part etc.,
-which are considered in contact detection algorithm \* analysis volumes
-- imaginary volumes which are used for data analysis only.
+which are considered in contact detection algorithm \* analysis
+volumes - imaginary volumes which are used for data analysis only.
 
 The geometry can be imported from external CAD programs (STL volumes) or
 created based on standard MUSEN geometries (Sphere, Box, Cylinder,

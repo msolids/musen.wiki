@@ -4,11 +4,11 @@
 
 ## General information
 
-With the help of **cmusen** the command line calculations can be
+With the help of ****cmusen**** the command line calculations can be
 performed on Windows or Linux. Usage: cmusen -key\[=value\]
 \[-key\[=value\]\] …
 
-<table>
+<textarea><table>
 <thead>
   <tr>
     <th>Key</th>
@@ -52,6 +52,7 @@ performed on Windows or Linux. Usage: cmusen -key\[=value\]
     <td>cmusen -models</td>
   </tr>
 </tbody>
+</textarea>
 </table>
 
 Call **cmusen** without parameters to show help with all the available
@@ -72,12 +73,12 @@ file, as well as the computational component that will be used.
 Depending on the type of component selected, different parameters can be
 defined in the script.
 
-| Identifier      | Value     | Comments                                                                                                                                                                                                                                                                                                                                |
-|-----------------|-----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **JOB**         |           | An optional parameter that allows to define several jobs in one script file. If there is only one job, this parameter can be skipped.                                                                                                                                                                                                   |
-| **SOURCE FILE** | Path      | The name of the file to be opened. **Read/write access must be available for this file.**                                                                                                                                                                                                                                               |
-| **RESULT_FILE** | Path      | The output file to which the results will be saved.                                                                                                                                                                                                                                                                                     |
-| **COMPONENT**   | Component | Following components are available:<WRAP> <br/>**SIMULATOR** <br/>**PACKAGE_GENERATOR** <br/>**BONDS_GENERATOR** <br/>**RESULTS_ANALYZER** <br/>**SNAPSHOT_GENERATOR** <br/>**EXPORT_TO_TEXT** <br/>**IMPORT_FROM_TEXT** <WRAP> |
+| Identifier      | Value     | Comments                                                                                                                                                                                                                                            |
+|-----------------|-----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **JOB**         |           | An optional parameter that allows to define several jobs in one script file. If there is only one job, this parameter can be skipped.                                                                                                               |
+| **SOURCE FILE** | Path      | The name of the file to be opened. **Read/write access must be available for this file.**                                                                                                                                                           |
+| **RESULT_FILE** | Path      | The output file to which the results will be saved.                                                                                                                                                                                                 |
+| **COMPONENT**   | Component | Following components are available:<WRAP> <br/>\* **SIMULATOR** <br/>\* **PACKAGE_GENERATOR** <br/>\* **BONDS_GENERATOR**<br/>\* **RESULTS_ANALYZER** <br/>\* **SNAPSHOT_GENERATOR** <br/>\* **EXPORT_TO_TEXT** <br/>\* **IMPORT_FROM_TEXT** <WRAP> |
 
 ## DEM simulation - SIMULATOR component
 
@@ -93,38 +94,40 @@ settings using the options listed below.
 | **SIMULATION_STEP_FACTOR** | Factor                                                                                                     | Sets simulation time step as a factor relative to the recommended time step. If SIMULATION_STEP is also defined, overrides it.                                                                            |
 | **SAVING_STEP_FACTOR**     | Factor                                                                                                     | Sets saving time step as a factor relative to the recommended time step. If SAVING_STEP is also defined, overrides it.                                                                                    |
 | **END_TIME_FACTOR**        | Factor                                                                                                     | Sets end simulation time as a factor relative to the recommended time step. If END_TIME is also defined, overrides it.                                                                                    |
-| **SIMULATOR_TYPE**         | CPU or GPU                                                                                                 | CPU – default simulation using CPU.                                                                                                                                                                       |
-|                            |                                                                                                            | GPU – CUDA simulation using GPU.                                                                                                                                                                          |
+| **SIMULATOR_TYPE**         | CPU or GPU                                                                                                 | CPU - default simulation using CPU.                                                                                                                                                                       |
+|                            |                                                                                                            | GPU - CUDA simulation using GPU.                                                                                                                                                                          |
 | **MODEL_PP**               | ModelPPName                                                                                                | Contact model to describe particle-particle interactions.                                                                                                                                                 |
 | **MODEL_PW**               | ModelPWName                                                                                                | Contact model to describe particle-wall interactions.                                                                                                                                                     |
 | **MODEL_SB**               | ModelSBName                                                                                                | Model to describe solid bonds.                                                                                                                                                                            |
 | **MODEL_LB**               | ModelLBName                                                                                                | Model to describe liquid bridges.                                                                                                                                                                         |
 | **MODEL_EF**               | ModelEFName                                                                                                | Model to describe external forces.                                                                                                                                                                        |
+| **MODEL_PPHT**             | ModelPPHTName                                                                                              | Model to describe particle-particle heat transfer.                                                                                                                                                        |
 | **MODEL_PP_PARAMS**        | Parameters                                                                                                 | Parameters for the PP model.                                                                                                                                                                              |
 | **MODEL_PW_PARAMS**        | Parameters                                                                                                 | Parameters for the PW model.                                                                                                                                                                              |
 | **MODEL_SB_PARAMS**        | Parameters                                                                                                 | Parameters for the SB model.                                                                                                                                                                              |
 | **MODEL_LB_PARAMS**        | Parameters                                                                                                 | Parameters for the LB model.                                                                                                                                                                              |
 | **MODEL_EF_PARAMS**        | Parameters                                                                                                 | Parameters for the EF model.                                                                                                                                                                              |
+| **MODEL_PPHT_PARAMS**      | Parameters                                                                                                 | Parameters for the PPHT model.                                                                                                                                                                            |
 | **EXT_ACCEL**              | X Y Z                                                                                                      | External acceleration for three coordinates.                                                                                                                                                              |
 | **SIMULATION_DOMAIN**      | X<sub>min</sub> Y<sub>min</sub> Z<sub>min</sub><br/> X<sub>max</sub> Y<sub>max</sub> <br/> Z<sub>max</sub> | The simulation domain in which the modelling is performed.                                                                                                                                                |
+| **PBC_FLAGS**              | YES/NO YES/NO YES/NO                                                                                       | Activity od periodical boundaries (X Y Z).                                                                                                                                                                |
+| **PBC_DOMAIN**             | X<sub>min</sub> Y<sub>min</sub> Z<sub>min</sub><br/> X<sub>max</sub> Y<sub>max</sub> <br/> Z<sub>max</sub> | The domain of periodical boundary conditions.                                                                                                                                                             |
 | **AGGLOMERATES_DB**        | Path                                                                                                       | The name of the file with agglomerates DB. Must be specified only if agglomerates are generated during simulation.                                                                                        |
-| **CONNECTED_PP_CONTACT**   | YES/NO                                                                                                     | 0/NO/FALSE – no contacts between particles directly connected with bonds.                                                                                                                                 |
-|                            |                                                                                                            | 1/YES/TRUE – treat contacts between particles connected by bonds normally.                                                                                                                                |
-| **SAVE_COLLISIONS**        | YES/NO                                                                                                     | 0/NO/FALSE – no collision saving.                                                                                                                                                                         |
-|                            |                                                                                                            | 1/YES/TRUE – collisions information will be saved in a separate file.                                                                                                                                     |
-| **ANISOTROPY**             | YES/NO                                                                                                     | 0/NO/FALSE – do not consider anisotropy of particles.                                                                                                                                                     |
-|                            |                                                                                                            | 1/YES/TRUE – consider anisotropy of particles.                                                                                                                                                            |
-| **DIFF_CONTACT_RADIUS**    | YES/NO                                                                                                     | 0/NO/FALSE – radius and contact radius of particles are the same.                                                                                                                                         |
-|                            |                                                                                                            | 1/YES/TRUE – contact radius of particles differs from their radius.                                                                                                                                       |
-| **VERLET_AUTO**            | YES/NO                                                                                                     | 0/NO/FALSE – no automatic adaptation of Verlet distance.                                                                                                                                                  |
-|                            |                                                                                                            | 1/YES/TRUE – automatic adaptation of Verlet distance.                                                                                                                                                     |
+| **CONNECTED_PP_CONTACT**   | YES/NO                                                                                                     | 0/NO/FALSE - no contacts between particles directly connected with bonds.                                                                                                                                 |
+|                            |                                                                                                            | 1/YES/TRUE - treat contacts between particles connected by bonds normally.                                                                                                                                |
+| **ANISOTROPY**             | YES/NO                                                                                                     | 0/NO/FALSE - do not consider anisotropy of particles.                                                                                                                                                     |
+|                            |                                                                                                            | 1/YES/TRUE - consider anisotropy of particles.                                                                                                                                                            |
+| **DIFF_CONTACT_RADIUS**    | YES/NO                                                                                                     | 0/NO/FALSE - radius and contact radius of particles are the same.                                                                                                                                         |
+|                            |                                                                                                            | 1/YES/TRUE - contact radius of particles differs from their radius.                                                                                                                                       |
+| **VERLET_AUTO**            | YES/NO                                                                                                     | 0/NO/FALSE - no automatic adaptation of Verlet distance.                                                                                                                                                  |
+|                            |                                                                                                            | 1/YES/TRUE - automatic adaptation of Verlet distance.                                                                                                                                                     |
 | **VERLET_COEF**            | Value                                                                                                      | Verlet coefficient value.If **VERLET_AUTO** is enabled, it is used as the initial value of the Verlet coefficient.                                                                                        |
 | **VERLET_MAX_CELLS**       | Number                                                                                                     | The maximum number of cells for the Verlet list.                                                                                                                                                          |
-| **VARIABLE_TIME_STEP**     | YES/NO                                                                                                     | 0/NO/FALSE – constant simulation time step.                                                                                                                                                               |
-|                            |                                                                                                            | 1/YES/TRUE – variable simulation time step.                                                                                                                                                               |
+| **VARIABLE_TIME_STEP**     | YES/NO                                                                                                     | 0/NO/FALSE - constant simulation time step.                                                                                                                                                               |
+|                            |                                                                                                            | 1/YES/TRUE - variable simulation time step.                                                                                                                                                               |
 | **MAX_PART_MOVE**          | Distance \[m\]                                                                                             | The maximum allowable movement of particles per time step. Is used if **VARIABLE_TIME_STEP** is enabled.                                                                                                  |
 | **STEP_INC_FACTOR**        | Factor                                                                                                     | Factor to increase the simulation time step. Is used if **VARIABLE_TIME_STEP** is enabled.                                                                                                                |
-| **SELECTIVE_SAVING_P**     | 0/1 0/1 0/1 <br/>0/1 0/1 0/1                                                                               | Select the particle properties that will be saved in the result file.                                                                                                                                     |
+| **SELECTIVE_SAVING_P**     | 0/1 0/1 0/1 <br/>0/1 0/1 0/1 <br/>0/1                                                                      | Select the particle properties that will be saved in the result file.                                                                                                                                     |
 | **SELECTIVE_SAVING_TW**    | 0/1 0/1 0/1                                                                                                | Select the wall properties that will be saved in the result file.                                                                                                                                         |
 | **SELECTIVE_SAVING_SB**    | 0/1 0/1 0/1                                                                                                | Select the solid bond properties that will be saved in the result file.                                                                                                                                   |
 | **SELECTIVE_SAVING_LB**    | 0/1                                                                                                        | Select the liquid bridge properties that will be saved in the result file.                                                                                                                                |
@@ -133,7 +136,7 @@ settings using the options listed below.
 
 The input parameter for SELECTIVE_SAVING\_… identifiers must contain a
 binary sequence, where each symbol means whether the corresponding
-property has to be saved or not (1 – property is saved, 0 – property is
+property has to be saved or not (1 - property is saved, 0 - property is
 not saved). Order of properties in sequence for each object type is
 shown above. As an example, to save only forces and velocities of
 particles, the following line has to be added to the script file:
@@ -146,7 +149,7 @@ identifiers like MODEL_PP_PARAMS, MODEL_PW_PARAMS can be used. The pair
 containing the parameter name and the parameter value should be
 specified.
 
-## Packing generation – PACKAGE_GENERATOR component
+## Packing generation - PACKAGE_GENERATOR component
 
 To generate packing, PACKAGE_GENERATOR component can be used. By
 default, all parameters defined in the source file (SOURCE_FILE) fill be
@@ -161,32 +164,36 @@ used. To override some values following options can be applied.
 | **PACK_GEN_ITERATIONS** | GeneratorIndex Value                                           | Maximum allowed number of iterations                                      |
 | **PACK_GEN_VELOCITY**   | GeneratorIndex X Y Z                                           | Initial velocity of generated particles                                   |
 | **PACK_GEN_INSIDE**     | GeneratorIndex YES/NO                                          | Whether to generate particles inside real geometries                      |
-| **SIMULATOR_TYPE**      | CPU/GPU                                                        | CPU – default simulation using CPU.<br/> GPU – CUDA simulation using GPU. |
+| **SIMULATOR_TYPE**      | CPU/GPU                                                        | CPU - default simulation using CPU.<br/> GPU - CUDA simulation using GPU. |
 | **VERLET_COEF**         | Value                                                          | Verlet coefficient value.                                                 |
-| **MIXTURE_PROPERTY**    | MixtureIndex FractionIndex CompoundKey Diameter ContactDiameter NumberFraction | Changes existing mixtures.                                                |
+| **MIXTURE_PROPERTY**    | MixtureIndex FractionIndex CompoundKey Diameter NumberFraction | Changes existing mixtures.                                                |
 
-## Export scene – EXPORT_TO_TEXT and SNAPSHOT_GENERATOR components
+## Export scene - EXPORT_TO_TEXT component
 
-| Identifier                   | Value                                       | Comments                                                                                                                                                                                                              |
-|------------------------------|---------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **TIME_INTERVAL**            | TimeMin TimeMax                             | Exported time interval                                                                                                                                                                                                |
-| **TEXT_EXPORT_PRECISION**    | Value                                       | Double precision for values                                                                                                                                                                                           |
-| **TEXT_EXPORT_OBJECTS**      | 0/1 0/1 0/1 0/1                             | Selection of object types for export: Particles – Solid bonds – Liquid bonds – Walls                                                                                                                                  |
-| **TEXT_EXPORT_SCENE**        | 0/1 0/1 0/1 0/1                             | Selection of scene information for export: Simulation domain – Periodical boundary conditions – Anisotropy flag – Contact radius flag                                                                                 |
-| **TEXT_EXPORT_CONST**        | 0/1 0/1 0/1 0/1 0/1                         | Selection of constant object properties for export: ID – Type – Geometry info – Material – Activity interval                                                                                                          |
-| **TEXT_EXPORT_TD**           | 0/1 0/1 0/1 0/1 0/1 0/1 0/1 0/1 0/1 0/1 0/1 | Selection of time-dependent object properties for export: Coordinates – Velocity – Angular velocity – Total force – Force – Orientation – Stress – Total torque – Tangential overlap – Temperature – Principal stress |
-| **TEXT_EXPORT\_ GEOMETRIES** | 0/1 0/1 0/1 0/1                             | Selection of geometries information for export: Basic info – Time-dependent properties – Walls lists – Analysis volumes                                                                                               |
-| **TEXT_EXPORT_MATERIALS**    | 0/1 0/1 0/1                                 | Selection of materials information for export: Compounds – Interactions - Mixtures                                                                                                                                    |
-| **TEXT_EXPORT_GENERATORS**   | 0/1 0/1                                     | Selection of generators for export: Package generator – Bonds generator                                                                                                                                               |
+| Identifier                   | Value                                         | Comments                                                                                                                                                                                                       |
+|------------------------------|-----------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **TIME_INTERVAL**            | TimeMin TimeMax                               | Exported time interval                                                                                                                                                                                         |
+| **TEXT_EXPORT_PRECISION**    | Value                                         | Double precision for values                                                                                                                                                                                    |
+| **TEXT_EXPORT_OBJECTS**      | 0/1 0/1 0/1                                   | Selection of object types for export: <br/>Particles - Solid bonds - Walls                                                                                                                                     |
+| **TEXT_EXPORT_CONST**        | 0/1 0/1 0/1 <br/>0/1 0/1                      | Selection of constant object properties for export: <br/>ID - Type - Geometry info - Material - Activity interval                                                                                              |
+| **TEXT_EXPORT_TD_PART**      | 0/1 0/1 0/1 <br/>0/1 0/1 0/1 <br/>0/1 0/1 0/1 | Selection of time-dependent object properties of particles for export: <br/>Angular velocity - Coordinates - Force - Force amplitude - Orientation - Principal stress - Stress tensor - Temperature - Velocity |
+| **TEXT_EXPORT_TD_BOND**      | 0/1 0/1 0/1 <br/>0/1 0/1 0/1 <br/>0/1         | Selection of time-dependent object properties of bonds for export: <br/>Coordinates - Force - Force amplitude - Tangential overlap - Temperature - Total torque - Velocity                                     |
+| **TEXT_EXPORT_TD_WALL**      | 0/1 0/1 0/1 <br/>0/1                          | Selection of time-dependent object properties of walls for export: <br/>Coordinates - Force - Force amplitude - Velocity                                                                                       |
+| **TEXT_EXPORT_SCENE**        | 0/1 0/1 0/1 <br/>0/1                          | Selection of scene information for export: <br/>Simulation domain - Periodical boundary conditions - Anisotropy flag - Contact radius flag                                                                     |
+| **TEXT_EXPORT\_ GEOMETRIES** | 0/1 0/1 0/1 <br/>0/1                          | Selection of geometries information for export: <br/>Basic info - Time-dependent properties - Walls lists - Analysis volumes                                                                                   |
+| **TEXT_EXPORT_MATERIALS**    | 0/1 0/1 0/1                                   | Selection of materials information for export: <br/>Compounds - Interactions - Mixtures                                                                                                                        |
+| **TEXT_EXPORT_GENERATORS**   | 0/1 0/1                                       | Selection of generators for export: <br/>Package generator - Bonds generator                                                                                                                                   |
 
-SNAPSHOT_GENERATOR is used to save specific time point as a separate
+## Create snapshot - SNAPSHOT_GENERATOR component
+
+Snapshot generator is used to save specific time point as a separate
 file.
 
 | Identifier        | Value            | Comments                                             |
 |-------------------|------------------|------------------------------------------------------|
 | **SNAPSHOT_TIME** | Time point \[s\] | Time point for which a snapshot should be generated. |
 
-## Results analysis – RESULTS_ANALYZER component
+## Results analysis - RESULTS_ANALYZER component
 
 | Identifier      | Value                                                              | Comments |
 |-----------------|--------------------------------------------------------------------|----------|
@@ -258,10 +265,10 @@ be equal to 1.
      PACK_GEN_INSIDE      1 NO
      SIMULATOR_TYPE       CPU
      VERLET_COEF          2
-     MIXTURE_PROPERTY     1 1 CG9ZE5YQBM 1.5e-3 1.5e-3 0.4
-     MIXTURE_PROPERTY     1 2 CG9ZE5YQBM 1.8e-3 1.8e-3 0.3
-     MIXTURE_PROPERTY     1 3 BWLPWOW76F 1.9e-3 1.9e-3 0.2
-     MIXTURE_PROPERTY     1 4 BWLPWOW76F 2.1e-3 2.1e-3 0.1
+     MIXTURE_PROPERTY     1 1 CG9ZE5YQBM 1.5e-3 0.4
+     MIXTURE_PROPERTY     1 2 CG9ZE5YQBM 1.8e-3 0.3
+     MIXTURE_PROPERTY     1 3 BWLPWOW76F 1.9e-3 0.2
+     MIXTURE_PROPERTY     1 4 BWLPWOW76F 2.1e-3 0.1
 
 ## Several jobs in one script
 
