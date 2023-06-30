@@ -1,9 +1,3 @@
-<!-- External Forces  -->
-
-------------------------------------------------------------------------
-
-## Viscous Field
-
 This model is used to predict influence of gas/fluid phase on particle
 motion.
 
