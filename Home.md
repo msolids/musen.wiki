@@ -30,13 +30,14 @@
         -   [JKR](JKR)
         -   [Hertz](Hertz)
         -   [Hertz-Mindlin](Hertz-Mindlin)
-        -   [Hertz-Mindlin model with linear
-            cohesion](Hertz-Mindlin%20model%20with%20linear%20cohesion)
+        -   [Hertz-Mindlin with linear cohesion](HertzMindlinLinearCohesion)
         -   [Popov-JKR](Popov-JKR)
         -   [Sintering](Sintering)
+        -   [Heat Conduction](PPHeatConduction)
     -   Bonds Models:
         -   [Solid Bonds](Solid%20Bonds)
         -   [Liquid Bonds](Liquid%20Bonds)
-    -   [External Forces]:
-        -   [Viscous Field](External%20Forces)
+    -   External Forces:
+        -   [Viscous Field](Viscous-Field)
+        -   [Heat Transfer](EFHeatTransfer)
 -   [CMUSEN](CMUSEN)

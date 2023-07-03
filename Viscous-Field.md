@@ -1,5 +1,8 @@
-This model is used to predict influence of gas/fluid phase on particle
-motion.
+<!-- External Force Model: Viscous Field  -->
+
+------------------------------------------------------------------------
+
+This model is used to predict influence of gas/fluid phase on particle motion.
 
 ![Re=\frac{2\\,R_p\\,v_p}{\nu_f}](https://latex.codecogs.com/png.latex?Re%3D%5Cfrac%7B2%5C%2CR_p%5C%2Cv_p%7D%7B%5Cnu_f%7D "Re=\frac{2\,R_p\,v_p}{\nu_f}")
 
