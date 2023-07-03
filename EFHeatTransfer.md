@@ -2,30 +2,29 @@
 
 Heat flow between the particle and the environment due to convection and radiation.
 
-$$
+```math
 T_{env} = \begin{cases}
 T_{init} + t \left( \frac{T_{fin} - T_{init}}{\Delta t_{heat}} \right) &t \le \Delta t_{heat} \\
 T_{fin} &t > \Delta t_{heat}
 \end{cases}
-$$
-$$
+```
+```math
 S = \pi R_{p}^{2}
-$$
-$$
+```
+```math
 \dot{Q}_{conv} = h S \left( T_{env} - T_{p} \right)
-$$
-$$
+```
+```math
 \dot{Q}_{rad} = \varepsilon S \left( T_{env}^{4} - T_{p}^{4} \right)
-$$
-$$
+```
+```math
 \dot{Q}_{p} = k  \left( \dot{Q}_{conv} + \dot{Q}_{rad} \right)
-$$
+```
 
 Integration of heat is done as:
-$$
+```math
 T_{p} = T_{p} + \frac{\dot{Q}_{p}}{C_{p} m_{p}} \Delta t_{sim}
-$$
-
+```
 
 | Symbol            | Parameter name            | Description                                                    |
 |-------------------|---------------------------|----------------------------------------------------------------|
