@@ -6,30 +6,30 @@ From <https://doi.org/10.1016/j.oceram.2021.100182>, Equation 6 - Equation 8.
 ```math
 \dot{Q}_{cond} = 2 R_{c} k f_{res,eff} \kappa \left( T_{1} - T_{2} \right)
 ```
-$$
+```math
 R_{c} = 2 \sqrt{R_{eq} \delta_{n}}
-$$
-$$
+```
+```math
 f_{res,eff} = \begin{cases}
 f_{res} &\delta_{n} \le 2 \lambda_{min} R_{eq} \\
 f_{res} + \frac{1 - f_{res}}{\lambda_{max} - \lambda_{min}} \left( \frac{\delta_{n}}{2R_{eq}} - \lambda_{min} \right) &2\lambda_{min}R_{eq} < \delta_{n} < 2\lambda_{max}R_{eq} \\
 1 &2\lambda_{max}R_{eq} < \delta_{n}
 \end{cases}
-$$
-$$
+```
+```math
 R_{eq} = \frac{R_{1}R_{2}}{R_{1}+R_{2}}
-$$
+```
 
 Integration of heat is done as:
-$$
+```math
 \dot{Q}_{1} = -\dot{Q}_{cond}
-$$
-$$
+```
+```math
 \dot{Q}_{2} = +\dot{Q}_{cond}
-$$
-$$
+```
+```math
 T_{1,2} = T_{1,2} + \frac{\dot{Q}_{1,2}}{C_{1,2} m_{1,2}} \Delta t_{sim}
-$$
+```
 
 | Symbol                        | Parameter name            | Description                                                    |
 |-------------------------------|---------------------------|----------------------------------------------------------------|
