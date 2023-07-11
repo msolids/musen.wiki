@@ -3,8 +3,12 @@
 Heat flow between colliding particles due to conduction.
 From <https://doi.org/10.1016/j.oceram.2021.100182>, Equation 6 - Equation 8.
 
-$$\dot{Q}_{cond} = 2 R_{c} k f_{res,eff} \kappa_{eq} \left( T_{1} - T_{2} \right)$$
-$$R_{c} = 2 \sqrt{R_{eq} \delta_{n}}$$
+```math
+\dot{Q}_{cond} = 2 R_{c} k f_{res,eff} \kappa_{eq} \left( T_{1} - T_{2} \right)
+```
+```math
+R_{c} = 2 \sqrt{R_{eq} \delta_{n}}
+```
 ```math
 f_{res,eff} = \begin{cases}
 f_{res} &\delta_{n} \le 2 \lambda_{min} R_{eq} \\
