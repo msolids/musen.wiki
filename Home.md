@@ -38,6 +38,7 @@
         -   [Heat Transfer](PWHeatTransfer)
     -   Bonds Models:
         -   [Solid Bonds](Solid%20Bonds)
+        -   [Heat Conduction](SBHeatConduction)
         -   [Liquid Bonds](Liquid%20Bonds)
     -   External Forces:
         -   [Viscous Field](Viscous-Field)
