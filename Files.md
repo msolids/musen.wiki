@@ -153,7 +153,7 @@ types of **main identifiers**:
 | 22         | Line with simulation domain (more information about simulation domain is given [here](Simulator) ) |
 | 25         | Line with main description of a geometrical object                                                 |
 | 26         | Line with time-dependent properties of specific geometrical object                                 |
-| 27         | Line with indexes of walls included into this geometry                                             |
+| 27         | Line with the number of planes and indexes of walls included into this geometry                    |
 | 28         | Line with information about periodic boundary conditions                                           |
 | 29         | A flag indicating whether anisotropy of particles is taken into account during the simulation      |
 | 30         | A flag indicating whether particles have increased contact radius                                  |
@@ -197,7 +197,7 @@ and have the following format:
 
 26 \| Time-dependent velocity properties
 
-27 \| Indexes of all planes in this geometry
+27 \| NumberOfPlanes IndexesOfPlanesInTheGeometry
 
 **Information about boundary conditions:**
 
