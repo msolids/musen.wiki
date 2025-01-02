@@ -34,7 +34,7 @@ modulus ![E_i](https://latex.codecogs.com/png.latex?E_i "E_i") and
 density
 ![\rho_i](https://latex.codecogs.com/png.latex?%5Crho_i "\rho_i"):
 
-![\Delta t\_{sim,recom}=T\_{Rayleigh}=\min \left\\{\frac{\pi\cdot R_i\cdot \sqrt{2\rho_i (1+\nu_i)}}{\sqrt{E_i}\cdot(0.163\nu_i+0.8766)}\right\\}](https://latex.codecogs.com/png.latex?%5CDelta%20t_%7Bsim%2Crecom%7D%3DT_%7BRayleigh%7D%3D%5Cmin%20%5Cleft%5C%7B%5Cfrac%7B%5Cpi%5Ccdot%20R_i%5Ccdot%20%5Csqrt%7B2%5Crho_i%20%281%2B%5Cnu_i%29%7D%7D%7B%5Csqrt%7BE_i%7D%5Ccdot%280.163%5Cnu_i%2B0.8766%29%7D%5Cright%5C%7D "\Delta t_{sim,recom}=T_{Rayleigh}=\min \left\{\frac{\pi\cdot R_i\cdot \sqrt{2\rho_i (1+\nu_i)}}{\sqrt{E_i}\cdot(0.163\nu_i+0.8766)}\right\}")
+![T\_{Rayleigh}=\min \left\\{\frac{\pi\cdot R_i\cdot \sqrt{2\rho_i (1+\nu_i)}}{\sqrt{E_i}\cdot(0.163\nu_i+0.8766)}\right\\}](https://latex.codecogs.com/png.latex?%5CDelta%20t_%7Bsim%2Crecom%7D%3DT_%7BRayleigh%7D%3D%5Cmin%20%5Cleft%5C%7B%5Cfrac%7B%5Cpi%5Ccdot%20R_i%5Ccdot%20%5Csqrt%7B2%5Crho_i%20%281%2B%5Cnu_i%29%7D%7D%7B%5Csqrt%7BE_i%7D%5Ccdot%280.163%5Cnu_i%2B0.8766%29%7D%5Cright%5C%7D "\Delta t_{sim,recom}=T_{Rayleigh}=\min \left\{\frac{\pi\cdot R_i\cdot \sqrt{2\rho_i (1+\nu_i)}}{\sqrt{E_i}\cdot(0.163\nu_i+0.8766)}\right\}")
 
 If scene consisting of primary particles, as well as solid bonds the
 recommended simulation time step calculated as 10% (factor 0.1) of:
