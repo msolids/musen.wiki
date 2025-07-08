@@ -86,20 +86,29 @@ However, it is possible to override these settings using the options listed belo
 | `MATERIAL_PROPERTY`           | Property CompoundKey Value               | Supported properties: `DENSITY`, `HEAT_CAPACITY`, `DYNAMIC_VISCOSITY`, `THERMAL_CONDUCTIVITY`, `YOUNG_MODULUS`, `NORMAL_STRENGTH`, `TANGENTIAL_STRENGTH`, `POISSON_RATIO`, `SURFACE_ENERGY`, `ATOMIC_VOLUME`, `SURFACE_TENSION`, `TIME_THERM_EXP_COEFF`, `YIELD_STRENGTH` |
 | `INTERACTION_PROPERTY`        | Property CompoundKey1 CompoundKey2 Value | Supported properties: `RESTITUTION_COEFFICIENT`, `SLIDING_FRICTION`, `ROLLING_FRICTION`                                                                                                                                                        |
 
-The input parameter for SELECTIVE_SAVING\_… identifiers must contain a
-binary sequence, where each symbol means whether the corresponding
-property has to be saved or not (1 - property is saved, 0 - property is
-not saved). Order of properties in sequence for each object type is
-shown above. As an example, to save only forces and velocities of
-particles, the following line has to be added to the script file:
-SELECTIVE_SAVING_P 0 0 1 0 1 0
+### Selective Saving
 
-Each model can have a set of parameters. The list of parameters can be
-visualized in graphical interface in Model Manager or with -m key of the
-command line version. To set specific parameter in command line version,
-identifiers like MODEL_PP_PARAMS, MODEL_PW_PARAMS can be used. The pair
-containing the parameter name and the parameter value should be
-specified.
+The input parameter for each `SELECTIVE_SAVING_XXX` identifier must be a binary sequence.
+Each symbol in the sequence indicates whether the corresponding property should be saved (`1`) or not (`0`).
+
+**Example:**  To save only *forces* and *velocities* of particles, add the following line to the script file:
+
+```plaintext
+SELECTIVE_SAVING_P 0 0 1 0 1 0
+```
+
+### Model Parameters
+
+Each model can have its own set of configurable parameters.
+
+You can:
+
+- View the list of available parameters in the **Model Manager** (graphical interface), or  
+- Use the `-m` option in the command-line version.
+
+To set a specific parameter from the command line, use identifiers such as `MODEL_PP_PARAMS`, `MODEL_PW_PARAMS`, etc.  
+Each parameter must be specified as a **pair**: the parameter name and its corresponding value.
+If you need to change a parameter, you need to set **all** model parameters.
 
 ## Packing generation - PACKAGE_GENERATOR component
 
