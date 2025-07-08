@@ -1,11 +1,12 @@
 <!-- CMUSEN: Command-line simulator  -->
+# General information
 
-------------------------------------------------------------------------
+With the help of **cmusen** the command line calculations can be performed on Windows or Linux.
+Usage:
 
-## General information
-
-With the help of ****cmusen**** the command line calculations can be performed on Windows or Linux. 
-Usage: cmusen -key\[=value\] \[-key\[=value\]\] …
+```Shell
+cmusen -key\[=value\] \[-key\[=value\]\] …
+```
 
 <table>
 <thead>
