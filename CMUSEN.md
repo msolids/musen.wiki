@@ -5,7 +5,7 @@ With the help of **cmusen** the command line calculations can be performed on Wi
 Usage:
 
 ```Shell
-cmusen -key\[=value\] \[-key\[=value\]\] …
+cmusen -key[=value] [-key[=value] [...]]
 ```
 
 <table>
