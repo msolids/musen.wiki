@@ -10,7 +10,7 @@ cmusen -key[=value] [-key[=value] [...]]
 
 | Key               | Description                                               | Example                                  |
 |-------------------|-----------------------------------------------------------|------------------------------------------|
-| `-s`, `-script`   | Path to script file                                       | `cmusen -script=/home/data/script.txt`   |
+| `-s`, `-script`   | Path to script file                                       | `cmusen -script=/home/script.txt`   |
 | `-t`, `-threads`  | Maximum number of threads available for the program       | `cmusen -threads=8`                      |
 | `-a`, `-affinity` | Hexadecimal mask of cores pin threads to them             | `cmusen -affinity=7F`                    |
 | `-v`, `-version`  | Print information about current version                   | `cmusen -version`                        |
@@ -18,27 +18,24 @@ cmusen -key[=value] [-key[=value] [...]]
 
 Call **cmusen** without parameters to show help with all the available options listed here.
 
-**Note: On Linux, there is a difference between lowercase and uppercase
-letters.**
+**Note: On Linux, there is a difference between lowercase and uppercase letters.**
 
 ## Script file
 
-The running script file is a text file. Each new row of this file
-defines specific parameter needed to perform calculations.
+The running script file is a text file.
+Each new row of this file defines a specific parameter needed to perform calculations.
 
 ## Main parameters
 
-To start calculations, it is required to specify an input and an output
-file, as well as the computational component that will be used.
-Depending on the type of component selected, different parameters can be
-defined in the script.
+To start calculations, it is required to specify an input and an output file, as well as the computational component that will be used.
+Depending on the type of the component selected, different parameters can be defined in the script.
 
-| Identifier      | Value     | Comments                                                                                                                                                                                                                                            |
-|-----------------|-----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **JOB**         |           | An optional parameter that allows to define several jobs in one script file. If there is only one job, this parameter can be skipped.                                                                                                               |
-| **SOURCE_FILE** | Path      | The name of the file to be opened. **Read/write access must be available for this file.**                                                                                                                                                           |
-| **RESULT_FILE** | Path      | The output file to which the results will be saved.                                                                                                                                                                                                 |
-| **COMPONENT**   | Component | Following components are available:<WRAP> <br/>\* **SIMULATOR** <br/>\* **PACKAGE_GENERATOR** <br/>\* **BONDS_GENERATOR**<br/>\* **RESULTS_ANALYZER** <br/>\* **SNAPSHOT_GENERATOR** <br/>\* **EXPORT_TO_TEXT** <br/>\* **IMPORT_FROM_TEXT** <WRAP> |
+| Identifier    | Value       | Comments                                                                                                                                                                                                                                                                                     |
+|---------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `JOB`         |             | An optional parameter that allows defining several jobs in one script file. If there is only one job, this parameter can be skipped.                                                                                                                                                        |
+| `SOURCE_FILE` | `Path`      | The name of the file to be opened. **Read/write access must be allowed for this file.**                                                                                                                                                                                                     |
+| `RESULT_FILE` | `Path`      | The output file to which the results will be saved.                                                                                                                                                                                                                                          |
+| `COMPONENT`   | `Component` | The following components are available:<br><br>• `SIMULATOR`<br>• `PACKAGE_GENERATOR`<br>• `BONDS_GENERATOR`<br>• `RESULTS_ANALYZER`<br>• `SNAPSHOT_GENERATOR`<br>• `EXPORT_TO_TEXT`<br>• `IMPORT_FROM_TEXT`                                                                    |
 
 ## DEM simulation - SIMULATOR component
 
