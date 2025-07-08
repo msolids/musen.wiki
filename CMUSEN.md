@@ -168,7 +168,7 @@ All exemplary scripts are located in the installation folder.
 
 ### Basic Script
 
-A minimal script that opens an existing file `initial.mdem`, performs the simulation, and writes the results into `results.mdem`.  
+A minimal script that opens an existing file `initial.mdem`, performs the simulation, and writes the results into `results.mdem`.
 All parameters specified in `initial.mdem` are used for the simulation.
 
 ```plaintext
@@ -192,9 +192,9 @@ SIMULATION_DOMAIN    -0.03 -0.03 -0.018 0.03 0.03 0.018
 
 ### Model Selection and Parameter Specification
 
-To use a built-in model, specify the model name.  
-If you have your own model, specify the full path to it.  
-To change model parameters, use `MODEL_*_PARAMS` and list **all** parameters with their values.  
+To use a built-in model, specify the model name.
+If you have your own model, specify the full path to it.
+To change model parameters, use `MODEL_*_PARAMS` and list **all** parameters with their values.
 To view all available models and their parameters, run:
 
 ```bash
@@ -213,9 +213,9 @@ MODEL_SB_PARAMS   CONSIDER_BREAKAGE 1 BIMODULARITY 1 COMPRESSIVE_BREAK 0
 
 ### Packing Generation with Custom PSD
 
-You can modify the particle size distribution (PSD) and number fractions of mixture components.  
-In the example below, a generator with index `1` creates `Mixture0` inside the `GenerationDomain` analysis volume.  
-This mixture contains 4 particle fractions of different types and sizes.  
+You can modify the particle size distribution (PSD) and number fractions of mixture components.
+In the example below, a generator with index `1` creates `Mixture0` inside the `GenerationDomain` analysis volume.
+This mixture contains 4 particle fractions of different types and sizes.
 **Note:** The sum of number fractions must be equal to 1.
 
 ```plaintext
@@ -239,8 +239,8 @@ MIXTURE_PROPERTY     1 4 BWLPWOW76F 2.1e-3 0.1
 
 ### Multiple Jobs in One Script
 
-You can define multiple tasks in a single script file.  
-They will be executed **sequentially**, in the order they appear.  
+You can define multiple tasks in a single script file.
+They will be executed **sequentially**, in the order they appear.
 The example below first generates a packing, then simulates the generated scene.
 
 ```plaintext
