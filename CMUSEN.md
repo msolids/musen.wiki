@@ -8,54 +8,15 @@ Usage:
 cmusen -key[=value] [-key[=value] [...]]
 ```
 
-<table>
-<thead>
-  <tr>
-    <th>Key</th>
-    <th>Description</th>
-    <th>Example</th>
-  </tr>
-</thead>
-<tbody>
-  <tr>
-    <td colspan="3"><b>Mandatory arguments to start simulation</b></td>
-  </tr>
-  <tr>
-    <td>-s, -script</td>
-    <td>Path to script file</td>
-    <td>cmusen -script=/home/data/script.txt</td>
-  </tr>
-  <tr>
-    <td colspan="3"><b>Optional arguments</b></td>
-  </tr>
-  <tr>
-    <td>-t, -threads</td>
-    <td>Maximum number of threads available for the program</td>
-    <td>cmusen -threads=8</td>
-  </tr>
-  <tr>
-    <td>-a, -affinity</td>
-    <td>Hexadecimal mask of cores pin threads to them</td>
-    <td>cmusen -affinity=7F</td>
-  </tr>
-  <tr>
-    <td colspan="3"><b>Information</b></td>
-  </tr>
-  <tr>
-    <td>-v, -version   </td>
-    <td>Print information about current version</td>
-    <td>cmusen -version</td>
-  </tr>
-  <tr>
-    <td>-m, -models    </td>
-    <td>Print information about available models and their parameters</td>
-    <td>cmusen -models</td>
-  </tr>
-</tbody>
-</table>
+| Key               | Description                                               | Example                                  |
+|-------------------|-----------------------------------------------------------|------------------------------------------|
+| `-s`, `-script`   | Path to script file                                       | `cmusen -script=/home/data/script.txt`   |
+| `-t`, `-threads`  | Maximum number of threads available for the program       | `cmusen -threads=8`                      |
+| `-a`, `-affinity` | Hexadecimal mask of cores pin threads to them             | `cmusen -affinity=7F`                    |
+| `-v`, `-version`  | Print information about current version                   | `cmusen -version`                        |
+| `-m`, `-models`   | Print information about available models and their parameters | `cmusen -models`                     |
 
-Call **cmusen** without parameters to show help with all the available
-options listed here.
+Call **cmusen** without parameters to show help with all the available options listed here.
 
 **Note: On Linux, there is a difference between lowercase and uppercase
 letters.**
