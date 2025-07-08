@@ -79,7 +79,7 @@ However, it is possible to override these settings using the options listed belo
 | `MAX_PART_MOVE`               | Distance \[m\]                           | Maximum allowed particle movement per time step. Used only if `VARIABLE_TIME_STEP` is enabled.                                                                                                                                                |
 | `STEP_INC_FACTOR`             | Factor                                   | Factor for increasing simulation time step. Used only if `VARIABLE_TIME_STEP` is enabled.                                                                                                                                                      |
 | `LIMIT_PARTICLE_VELOCITY`     | Velocity \[m/s\]                         | Maximum allowed particle velocity. Set to `0` to disable the limit.                                                                                                                                                                            |
-| `SELECTIVE_SAVING_P`          | `0/1 0/1 0/1 0/1 0/1 0/1 0/1`            | Defines which particle properties are saved.                                                                                                                                                                                                   |
+| `SELECTIVE_SAVING_P`          | `0/1 0/1 0/1 <br> 0/1 0/1 0/1 <br> 0/1`  | Defines which particle properties are saved.                                                                                                                                                                                                   |
 | `SELECTIVE_SAVING_TW`         | `0/1 0/1 0/1`                            | Defines which wall properties are saved.                                                                                                                                                                                                       |
 | `SELECTIVE_SAVING_SB`         | `0/1 0/1 0/1`                            | Defines which solid bond properties are saved.                                                                                                                                                                                                 |
 | `SELECTIVE_SAVING_LB`         | `0/1`                                    | Defines whether liquid bridge properties are saved.                                                                                                                                                                                            |
@@ -110,64 +110,63 @@ To set a specific parameter from the command line, use identifiers such as `MODE
 Each parameter must be specified as a **pair**: the parameter name and its corresponding value.
 If you need to change a parameter, you need to set **all** model parameters.
 
-## Packing generation - PACKAGE_GENERATOR component
+## Packing Generation – `PACKAGE_GENERATOR` Component
 
-To generate packing, PACKAGE_GENERATOR component can be used. By
-default, all parameters defined in the source file (SOURCE_FILE) fill be
-used. To override some values following options can be applied.
+To generate particle packing, the `PACKAGE_GENERATOR` component can be used.  
+By default, all parameters defined in the source file (`SOURCE_FILE`) will be used.  
+To override some values, the following options can be applied:
 
 | Identifier              | Value                                                          | Comments                                                                  |
 |-------------------------|----------------------------------------------------------------|---------------------------------------------------------------------------|
-| **PACK_GEN_VOLUME**     | GeneratorIndex Name/Key                                        | Name or key of the virtual volume where to generate particles.            |
-| **PACK_GEN_MIXTURE**    | GeneratorIndex Name/Key                                        | Name or key of the mixture to generate.                                   |
-| **PACK_GEN_POROSITY**   | GeneratorIndex Value                                           | Target generation porosity                                                |
-| **PACK_GEN_OVERLAP**    | GeneratorIndex Value                                           | Target maximum overlap between particles                                  |
-| **PACK_GEN_ITERATIONS** | GeneratorIndex Value                                           | Maximum allowed number of iterations                                      |
-| **PACK_GEN_VELOCITY**   | GeneratorIndex X Y Z                                           | Initial velocity of generated particles                                   |
-| **PACK_GEN_INSIDE**     | GeneratorIndex YES/NO                                          | Whether to generate particles inside real geometries                      |
-| **SIMULATOR_TYPE**      | CPU/GPU                                                        | CPU - default simulation using CPU.<br/> GPU - CUDA simulation using GPU. |
-| **VERLET_COEF**         | Value                                                          | Verlet coefficient value.                                                 |
-| **MIXTURE_PROPERTY**    | MixtureIndex FractionIndex CompoundKey Diameter NumberFraction | Changes existing mixtures.                                                |
+| `PACK_GEN_VOLUME`       | GeneratorIndex Name/Key                                        | Name or key of the virtual volume where to generate particles.            |
+| `PACK_GEN_MIXTURE`      | GeneratorIndex Name/Key                                        | Name or key of the mixture to generate.                                   |
+| `PACK_GEN_POROSITY`     | GeneratorIndex Value                                           | Target generation porosity.                                               |
+| `PACK_GEN_OVERLAP`      | GeneratorIndex Value                                           | Target maximum overlap between particles.                                 |
+| `PACK_GEN_ITERATIONS`   | GeneratorIndex Value                                           | Maximum allowed number of iterations.                                     |
+| `PACK_GEN_VELOCITY`     | GeneratorIndex X Y Z                                           | Initial velocity of generated particles.                                  |
+| `PACK_GEN_INSIDE`       | GeneratorIndex `YES/NO`                                        | Whether to generate particles inside real geometries.                     |
+| `SIMULATOR_TYPE`        | `CPU` / `GPU`                                                  | `CPU` – default simulation using CPU. <br> `GPU` – CUDA simulation using GPU. |
+| `VERLET_COEF`           | Value                                                          | Verlet coefficient value.                                                 |
+| `MIXTURE_PROPERTY`      | MixtureIndex FractionIndex CompoundKey Diameter NumberFraction | Changes existing mixtures.                                                |
 
-## Export scene - EXPORT_TO_TEXT component
+## Export Scene – `EXPORT_TO_TEXT` Component
 
 | Identifier                   | Value                                         | Comments                                                                                                                                                                                                       |
 |------------------------------|-----------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **TIME_INTERVAL**            | TimeMin TimeMax                               | Exported time interval                                                                                                                                                                                         |
-| **TEXT_EXPORT_PRECISION**    | Value                                         | Double precision for values                                                                                                                                                                                    |
-| **TEXT_EXPORT_OBJECTS**      | 0/1 0/1 0/1                                   | Selection of object types for export: <br/>Particles - Solid bonds - Walls                                                                                                                                     |
-| **TEXT_EXPORT_CONST**        | 0/1 0/1 0/1 <br/>0/1 0/1                      | Selection of constant object properties for export: <br/>ID - Type - Geometry info - Material - Activity interval                                                                                              |
-| **TEXT_EXPORT_TD_PART**      | 0/1 0/1 0/1 <br/>0/1 0/1 0/1 <br/>0/1 0/1 0/1 | Selection of time-dependent object properties of particles for export: <br/>Angular velocity - Coordinates - Force - Force amplitude - Orientation - Principal stress - Stress tensor - Temperature - Velocity |
-| **TEXT_EXPORT_TD_BOND**      | 0/1 0/1 0/1 <br/>0/1 0/1 0/1 <br/>0/1         | Selection of time-dependent object properties of bonds for export: <br/>Coordinates - Force - Force amplitude - Tangential overlap - Temperature - Total torque - Velocity                                     |
-| **TEXT_EXPORT_TD_WALL**      | 0/1 0/1 0/1 <br/>0/1                          | Selection of time-dependent object properties of walls for export: <br/>Coordinates - Force - Force amplitude - Velocity                                                                                       |
-| **TEXT_EXPORT_SCENE**        | 0/1 0/1 0/1 <br/>0/1                          | Selection of scene information for export: <br/>Simulation domain - Periodical boundary conditions - Anisotropy flag - Contact radius flag                                                                     |
-| **TEXT_EXPORT\_ GEOMETRIES** | 0/1 0/1 0/1 <br/>0/1                          | Selection of geometries information for export: <br/>Basic info - Time-dependent properties - Walls lists - Analysis volumes                                                                                   |
-| **TEXT_EXPORT_MATERIALS**    | 0/1 0/1 0/1                                   | Selection of materials information for export: <br/>Compounds - Interactions - Mixtures                                                                                                                        |
-| **TEXT_EXPORT_GENERATORS**   | 0/1 0/1                                       | Selection of generators for export: <br/>Package generator - Bonds generator                                                                                                                                   |
+| `TIME_INTERVAL`              | TimeMin TimeMax                               | Exported time interval.                                                                                                                                                                                        |
+| `TEXT_EXPORT_PRECISION`      | Value                                         | Double precision for values.                                                                                                                                                                                   |
+| `TEXT_EXPORT_OBJECTS`        | `0/1 0/1 0/1`                                 | Selection of object types for export: <br>Particles – Solid bonds – Walls.                                                                                                                                     |
+| `TEXT_EXPORT_CONST`          | `0/1 0/1 0/1 <br>0/1 0/1`                     | Selection of constant object properties for export: <br>ID – Type – Geometry info – Material – Activity interval.                                                                                              |
+| `TEXT_EXPORT_TD_PART`        | `0/1 0/1 0/1 <br>0/1 0/1 0/1 <br>0/1 0/1 0/1` | Selection of time-dependent object properties of particles for export: <br>Angular velocity – Coordinates – Force – Force amplitude – Orientation – Principal stress – Stress tensor – Temperature – Velocity. |
+| `TEXT_EXPORT_TD_BOND`        | `0/1 0/1 0/1 <br>0/1 0/1 0/1 <br>0/1`         | Selection of time-dependent object properties of bonds for export: <br>Coordinates – Force – Force amplitude – Tangential overlap – Temperature – Total torque – Velocity.                                     |
+| `TEXT_EXPORT_TD_WALL`        | `0/1 0/1 0/1 <br>0/1`                         | Selection of time-dependent object properties of walls for export: <br>Coordinates – Force – Force amplitude – Velocity.                                                                                       |
+| `TEXT_EXPORT_SCENE`          | `0/1 0/1 0/1 <br>0/1`                         | Selection of scene information for export: <br>Simulation domain – Periodical boundary conditions – Anisotropy flag – Contact radius flag.                                                                     |
+| `TEXT_EXPORT_GEOMETRIES`     | `0/1 0/1 0/1 <br>0/1`                         | Selection of geometries information for export: <br>Basic info – Time-dependent properties – Walls lists – Analysis volumes.                                                                                   |
+| `TEXT_EXPORT_MATERIALS`      | `0/1 0/1 0/1`                                 | Selection of materials information for export: <br>Compounds – Interactions – Mixtures.                                                                                                                        |
+| `TEXT_EXPORT_GENERATORS`     | `0/1 0/1`                                     | Selection of generators for export: <br>Package generator – Bonds generator.                                                                                                                                   |
 
-## Create snapshot - SNAPSHOT_GENERATOR component
+## Create Snapshot – `SNAPSHOT_GENERATOR` Component
 
-Snapshot generator is used to save specific time point as a separate
-file.
+The snapshot generator is used to save a specific time point as a separate file.
 
 | Identifier        | Value            | Comments                                             |
 |-------------------|------------------|------------------------------------------------------|
-| **SNAPSHOT_TIME** | Time point \[s\] | Time point for which a snapshot should be generated. |
+| `SNAPSHOT_TIME`   | Time point [s]   | Time point for which a snapshot should be generated. |
 
-## Results analysis - RESULTS_ANALYZER component
+## Results Analysis – `RESULTS_ANALYZER` Component
 
 | Identifier      | Value                                                              | Comments |
 |-----------------|--------------------------------------------------------------------|----------|
-| **POSTPROCESS** | **GeometriesAnalyzer** Variable,Variable,(…) Geometry \[Filename\] |          |
-| **POSTPROCESS** | **BondsAnalyzer** Variable ResultType \[Filename\]                 |          |
-| **POSTPROCESS** | **ParticlesAnalyzer** Variable ResultType \[Filename\]             |          |
-| **POSTPROCESS** | **AgglomeratesAnalyzer** Variable ResultType \[Filename\]          |          |
+| `POSTPROCESS`   | `GeometriesAnalyzer` Variable,Variable,(…) Geometry [Filename]     |          |
+| `POSTPROCESS`   | `BondsAnalyzer` Variable ResultType [Filename]                     |          |
+| `POSTPROCESS`   | `ParticlesAnalyzer` Variable ResultType [Filename]                 |          |
+| `POSTPROCESS`   | `AgglomeratesAnalyzer` Variable ResultType [Filename]              |          |
 
 ## Exemplary scripts
 
 All exemplary scripts are contained in the installation folder.
 
-## Basic script
+### Basic script
 
 A minimal script that opens an existing file initial.mdem, performs
 simulation and writes the results into results.mdem. All parameters
@@ -177,7 +176,7 @@ specified in initial.mdem are used for simulation.
      RESULT_FILE     D:\My simulations\results.mdem
      COMPONENT       SIMULATOR
 
-## Main simulation parameters
+### Main simulation parameters
 
      SOURCE_FILE           D:\My simulations\initial.mdem
      RESULT_FILE           D:\My simulations\results.mdem
@@ -188,7 +187,7 @@ specified in initial.mdem are used for simulation.
      EXT_ACCEL             0 0 -9.81
      SIMULATION_DOMAIN    -0.03 -0.03 -0.018 0.03 0.03 0.018
 
-## Model selection and specification of model parameters
+### Model selection and specification of model parameters
 
 To use a built-in model, specify the name of the model. If you built
 your own model, then the full path to the model should be specified as a
@@ -204,7 +203,7 @@ models and their parameters, use “cmusen.exe -m”
      MODEL_SB          ModelSBElastic
      MODEL_SB_PARAMS   CONSIDER_BREAKAGE 1 BIMODULARITY 1 COMPRESSIVE_BREAK 0
 
-## Packing generation with specification of new PSD
+### Packing generation with specification of new PSD
 
 It is possible to modify the particle size distribution and the number
 fractions of different components of packings. In the example below, one
@@ -231,7 +230,7 @@ be equal to 1.
      MIXTURE_PROPERTY     1 3 BWLPWOW76F 1.9e-3 0.2
      MIXTURE_PROPERTY     1 4 BWLPWOW76F 2.1e-3 0.1
 
-## Several jobs in one script
+### Several jobs in one script
 
 It is possible to define several calculation tasks within one script
 file. These calculations will be performed in sequential mode according
@@ -256,7 +255,7 @@ generates a packing and then simulates the obtained scene.
      EXT_ACCEL 0 0 -9.81
      SIMULATION_DOMAIN -0.03 -0.03 -0.04 0.03 0.03 0.04
 
-## Run simulation with modified material properties
+### Run simulation with modified material properties
 
 Example of overriding density and sliding friction coefficient.
 
