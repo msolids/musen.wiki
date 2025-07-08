@@ -162,105 +162,115 @@ The snapshot generator is used to save a specific time point as a separate file.
 | `POSTPROCESS`   | `ParticlesAnalyzer` Variable ResultType [Filename]                 |          |
 | `POSTPROCESS`   | `AgglomeratesAnalyzer` Variable ResultType [Filename]              |          |
 
-## Exemplary scripts
+## Exemplary Scripts
 
-All exemplary scripts are contained in the installation folder.
+All exemplary scripts are located in the installation folder.
 
-### Basic script
+### Basic Script
 
-A minimal script that opens an existing file initial.mdem, performs
-simulation and writes the results into results.mdem. All parameters
-specified in initial.mdem are used for simulation.
+A minimal script that opens an existing file `initial.mdem`, performs the simulation, and writes the results into `results.mdem`.  
+All parameters specified in `initial.mdem` are used for the simulation.
 
-     SOURCE_FILE     D:\My simulations\initial.mdem
-     RESULT_FILE     D:\My simulations\results.mdem
-     COMPONENT       SIMULATOR
+```plaintext
+SOURCE_FILE     D:\My simulations\initial.mdem
+RESULT_FILE     D:\My simulations\results.mdem
+COMPONENT       SIMULATOR
+```
 
-### Main simulation parameters
+### Main Simulation Parameters
 
-     SOURCE_FILE           D:\My simulations\initial.mdem
-     RESULT_FILE           D:\My simulations\results.mdem
-     COMPONENT             SIMULATOR
-     SIMULATION_STEP       2e-8
-     SAVING_STEP           1e-5
-     END_TIME              1e-3
-     EXT_ACCEL             0 0 -9.81
-     SIMULATION_DOMAIN    -0.03 -0.03 -0.018 0.03 0.03 0.018
+```plaintext
+SOURCE_FILE           D:\My simulations\initial.mdem
+RESULT_FILE           D:\My simulations\results.mdem
+COMPONENT             SIMULATOR
+SIMULATION_STEP       2e-8
+SAVING_STEP           1e-5
+END_TIME              1e-3
+EXT_ACCEL             0 0 -9.81
+SIMULATION_DOMAIN    -0.03 -0.03 -0.018 0.03 0.03 0.018
+```
 
-### Model selection and specification of model parameters
+### Model Selection and Parameter Specification
 
-To use a built-in model, specify the name of the model. If you built
-your own model, then the full path to the model should be specified as a
-name. To change a model parameter, use MODEL\_\*\_PARAMS and specify
-all(!) parameters with their values. To see the list of all available
-models and their parameters, use “cmusen.exe -m”
+To use a built-in model, specify the model name.  
+If you have your own model, specify the full path to it.  
+To change model parameters, use `MODEL_*_PARAMS` and list **all** parameters with their values.  
+To view all available models and their parameters, run:
 
-     SOURCE_FILE       D:\My simulations\initial.mdem
-     RESULT_FILE       D:\My simulations\results.mdem
-     COMPONENT         SIMULATOR
-     MODEL_PP          ModelPPHertzMindlin
-     MODEL_PW          ModelPWHertzMindlin
-     MODEL_SB          ModelSBElastic
-     MODEL_SB_PARAMS   CONSIDER_BREAKAGE 1 BIMODULARITY 1 COMPRESSIVE_BREAK 0
+```bash
+cmusen.exe -m
+```
 
-### Packing generation with specification of new PSD
+```plaintext
+SOURCE_FILE       D:\My simulations\initial.mdem
+RESULT_FILE       D:\My simulations\results.mdem
+COMPONENT         SIMULATOR
+MODEL_PP          ModelPPHertzMindlin
+MODEL_PW          ModelPWHertzMindlin
+MODEL_SB          ModelSBElastic
+MODEL_SB_PARAMS   CONSIDER_BREAKAGE 1 BIMODULARITY 1 COMPRESSIVE_BREAK 0
+```
 
-It is possible to modify the particle size distribution and the number
-fractions of different components of packings. In the example below, one
-generator with index 1 is created. Here, the mixture “Mixture0” is
-generated into analysis volume “GenerationDomain”. This mixture consists
-of 4 fractions of particles of different components and with different
-diameters. Please note, that the sum of fractions in each mixture must
-be equal to 1.
+### Packing Generation with Custom PSD
 
-     SOURCE_FILE          D:\My simulations\initial.mdem
-     RESULT_FILE          D:\My simulations\results.mdem
-     COMPONENT            PACKAGE_GENERATOR
-     PACK_GEN_VOLUME      1 GenerationDomain
-     PACK_GEN_MIXTURE     1 Mixture0
-     PACK_GEN_POROSITY    1 0.5
-     PACK_GEN_OVERLAP     1 1e-7
-     PACK_GEN_ITERATIONS  1 1e+5
-     PACK_GEN_VELOCITY    1 0 0 -0.1
-     PACK_GEN_INSIDE      1 NO
-     SIMULATOR_TYPE       CPU
-     VERLET_COEF          2
-     MIXTURE_PROPERTY     1 1 CG9ZE5YQBM 1.5e-3 0.4
-     MIXTURE_PROPERTY     1 2 CG9ZE5YQBM 1.8e-3 0.3
-     MIXTURE_PROPERTY     1 3 BWLPWOW76F 1.9e-3 0.2
-     MIXTURE_PROPERTY     1 4 BWLPWOW76F 2.1e-3 0.1
+You can modify the particle size distribution (PSD) and number fractions of mixture components.  
+In the example below, a generator with index `1` creates `Mixture0` inside the `GenerationDomain` analysis volume.  
+This mixture contains 4 particle fractions of different types and sizes.  
+**Note:** The sum of number fractions must be equal to 1.
 
-### Several jobs in one script
+```plaintext
+SOURCE_FILE          D:\My simulations\initial.mdem
+RESULT_FILE          D:\My simulations\results.mdem
+COMPONENT            PACKAGE_GENERATOR
+PACK_GEN_VOLUME      1 GenerationDomain
+PACK_GEN_MIXTURE     1 Mixture0
+PACK_GEN_POROSITY    1 0.5
+PACK_GEN_OVERLAP     1 1e-7
+PACK_GEN_ITERATIONS  1 1e+5
+PACK_GEN_VELOCITY    1 0 0 -0.1
+PACK_GEN_INSIDE      1 NO
+SIMULATOR_TYPE       CPU
+VERLET_COEF          2
+MIXTURE_PROPERTY     1 1 CG9ZE5YQBM 1.5e-3 0.4
+MIXTURE_PROPERTY     1 2 CG9ZE5YQBM 1.8e-3 0.3
+MIXTURE_PROPERTY     1 3 BWLPWOW76F 1.9e-3 0.2
+MIXTURE_PROPERTY     1 4 BWLPWOW76F 2.1e-3 0.1
+```
 
-It is possible to define several calculation tasks within one script
-file. These calculations will be performed in sequential mode according
-to their order in the script file. For example, following script firstly
-generates a packing and then simulates the obtained scene.
+### Multiple Jobs in One Script
 
-     JOB
-     SOURCE_FILE ../InitScenes/PackingGeneration.mdem
-     RESULT_FILE ./Result_PackingGeneration.mdem
-     COMPONENT PACKAGE_GENERATOR
+You can define multiple tasks in a single script file.  
+They will be executed **sequentially**, in the order they appear.  
+The example below first generates a packing, then simulates the generated scene.
 
-     JOB
-     SOURCE_FILE ./Result_PackingGeneration.mdem
-     RESULT_FILE ./Result_Simulation.mdem
-     COMPONENT SIMULATOR
-     SIMULATOR_TYPE CPU
-     MODEL_PP ModelPPHertzMindlin
-     MODEL_PW ModelPWHertzMindlin
-     SIMULATION_STEP 2e-7
-     SAVING_STEP 1e-5
-     END_TIME 1e-4
-     EXT_ACCEL 0 0 -9.81
-     SIMULATION_DOMAIN -0.03 -0.03 -0.04 0.03 0.03 0.04
+```plaintext
+JOB
+SOURCE_FILE ../InitScenes/PackingGeneration.mdem
+RESULT_FILE ./Result_PackingGeneration.mdem
+COMPONENT PACKAGE_GENERATOR
 
-### Run simulation with modified material properties
+JOB
+SOURCE_FILE ./Result_PackingGeneration.mdem
+RESULT_FILE ./Result_Simulation.mdem
+COMPONENT SIMULATOR
+SIMULATOR_TYPE CPU
+MODEL_PP ModelPPHertzMindlin
+MODEL_PW ModelPWHertzMindlin
+SIMULATION_STEP 2e-7
+SAVING_STEP 1e-5
+END_TIME 1e-4
+EXT_ACCEL 0 0 -9.81
+SIMULATION_DOMAIN -0.03 -0.03 -0.04 0.03 0.03 0.04
+```
 
-Example of overriding density and sliding friction coefficient.
+### Run Simulation with Modified Material Properties
 
-     SOURCE_FILE ../InitScenes/CompressionTest.mdem
-     RESULT_FILE ./Result_CompressionTest.mdem
-     COMPONENT SIMULATOR
-     MATERIAL_PROPERTY DENSITY KF6843H8 3000
-     INTERACTION_PROPERTY SLIDING_FRICTION KF6843H8 KF6843H8 0.1
+This example shows how to override density and sliding friction coefficient.
+
+```plaintext
+SOURCE_FILE ../InitScenes/CompressionTest.mdem
+RESULT_FILE ./Result_CompressionTest.mdem
+COMPONENT SIMULATOR
+MATERIAL_PROPERTY DENSITY KF6843H8 3000
+INTERACTION_PROPERTY SLIDING_FRICTION KF6843H8 KF6843H8 0.1
+```
