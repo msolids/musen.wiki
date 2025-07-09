@@ -24,6 +24,7 @@
 -   Simulation:
     -   [Dynamic Generator](Dynamic%20Generator)
     -   [Simulator](Simulator)
+    -   [Simulator Settings](Simulator%20Settings)
     -   Contact Models:
         -   [JKR](JKR)
         -   [Hertz](Hertz)
