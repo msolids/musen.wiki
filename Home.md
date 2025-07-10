@@ -38,10 +38,12 @@
         -   [Heat Conduction](PPHeatConduction)
     -   Particle-Wall Contact Models
         -   [Heat Transfer](PWHeatTransfer)
-    -   Bonds Models:
+    -   Bond Models:
         -   [Solid Bonds](Solid%20Bonds)
         -   [Heat Conduction](SBHeatConduction)
         -   [Liquid Bonds](Liquid%20Bonds)
+    -   Solid Bond Models:
+        -   [Kelvin](SBKelvinVoigt)
     -   External Forces:
         -   [Viscous Field](Viscous-Field)
         -   [Heat Transfer](EFHeatTransfer)

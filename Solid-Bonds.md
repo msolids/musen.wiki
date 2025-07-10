@@ -79,30 +79,6 @@ is also named as rolling or bending moment (Shen et al., 2016).
 
 ![M\_{tot}=M\_{t,b}+M\_{n,b}+\frac{r_c}{2}\cdot F\_{t,b }](https://latex.codecogs.com/png.latex?M_%7Btot%7D%3DM_%7Bt%2Cb%7D%2BM_%7Bn%2Cb%7D%2B%5Cfrac%7Br_c%7D%7B2%7D%5Ccdot%20F_%7Bt%2Cb%20%7D "M_{tot}=M_{t,b}+M_{n,b}+\frac{r_c}{2}\cdot F_{t,b }")
 
-## Kelvin-Voigt model
-
-### Force and moment in normal direction
-
-![\bar{F}\_{n,b}=\bar{r}\_n\times(L_b-L\_{init})\cdot\frac{E}{L\_{init}}\cdot A_b](https://latex.codecogs.com/png.latex?%5Cbar%7BF%7D_%7Bn%2Cb%7D%3D%5Cbar%7Br%7D_n%5Ctimes%28L_b-L_%7Binit%7D%29%5Ccdot%5Cfrac%7BE%7D%7BL_%7Binit%7D%7D%5Ccdot%20A_b "\bar{F}_{n,b}=\bar{r}_n\times(L_b-L_{init})\cdot\frac{E}{L_{init}}\cdot A_b")
-
-![\bar{F}\_{n,diss}=\frac{\bar{v}\_{rel,n}}{L\_{init}} \cdot \eta \cdot A_b](https://latex.codecogs.com/png.latex?%5Cbar%7BF%7D_%7Bn%2Cdiss%7D%3D%5Cfrac%7B%5Cbar%7Bv%7D_%7Brel%2Cn%7D%7D%7BL_%7Binit%7D%7D%20%5Ccdot%20%5Ceta%20%5Ccdot%20A_b "\bar{F}_{n,diss}=\frac{\bar{v}_{rel,n}}{L_{init}} \cdot \eta \cdot A_b")
-
-![\bar{M}\_{n,b}=T\cdot \bar{M}\_{n,b}+\Delta\vec{\delta}\_{\omega n,b}\cdot\frac{E}{2L\_{init}(1+\nu)}\cdot J](https://latex.codecogs.com/png.latex?%5Cbar%7BM%7D_%7Bn%2Cb%7D%3DT%5Ccdot%20%5Cbar%7BM%7D_%7Bn%2Cb%7D%2B%5CDelta%5Cvec%7B%5Cdelta%7D_%7B%5Comega%20n%2Cb%7D%5Ccdot%5Cfrac%7BE%7D%7B2L_%7Binit%7D%281%2B%5Cnu%29%7D%5Ccdot%20J "\bar{M}_{n,b}=T\cdot \bar{M}_{n,b}+\Delta\vec{\delta}_{\omega n,b}\cdot\frac{E}{2L_{init}(1+\nu)}\cdot J")
-
-### Force and moment in shear direction
-
-![\bar{F}\_{t,b}=T\cdot \bar{F}\_{t,b}+\Delta\bar{\delta}\_t\cdot \frac{E}{2L\_{init} (1+\nu)}\cdot A_b](https://latex.codecogs.com/png.latex?%5Cbar%7BF%7D_%7Bt%2Cb%7D%3DT%5Ccdot%20%5Cbar%7BF%7D_%7Bt%2Cb%7D%2B%5CDelta%5Cbar%7B%5Cdelta%7D_t%5Ccdot%20%5Cfrac%7BE%7D%7B2L_%7Binit%7D%20%281%2B%5Cnu%29%7D%5Ccdot%20A_b "\bar{F}_{t,b}=T\cdot \bar{F}_{t,b}+\Delta\bar{\delta}_t\cdot \frac{E}{2L_{init} (1+\nu)}\cdot A_b")
-
-![\bar{F}\_{t,diss}=\frac{\bar{v}\_{rel,t}}{L\_{init}} \cdot \eta \cdot A_b](https://latex.codecogs.com/png.latex?%5Cbar%7BF%7D_%7Bt%2Cdiss%7D%3D%5Cfrac%7B%5Cbar%7Bv%7D_%7Brel%2Ct%7D%7D%7BL_%7Binit%7D%7D%20%5Ccdot%20%5Ceta%20%5Ccdot%20A_b "\bar{F}_{t,diss}=\frac{\bar{v}_{rel,t}}{L_{init}} \cdot \eta \cdot A_b")
-
-![\bar{M}\_{t,b}=T\cdot\bar{M}\_{t,b}+\Delta\vec{\delta}\_{\omega t,b}\cdot \frac{E}{L\_{init}}\cdot I](https://latex.codecogs.com/png.latex?%5Cbar%7BM%7D_%7Bt%2Cb%7D%3DT%5Ccdot%5Cbar%7BM%7D_%7Bt%2Cb%7D%2B%5CDelta%5Cvec%7B%5Cdelta%7D_%7B%5Comega%20t%2Cb%7D%5Ccdot%20%5Cfrac%7BE%7D%7BL_%7Binit%7D%7D%5Ccdot%20I "\bar{M}_{t,b}=T\cdot\bar{M}_{t,b}+\Delta\vec{\delta}_{\omega t,b}\cdot \frac{E}{L_{init}}\cdot I")
-
-### Total forces
-
-![\bar{F}\_{t,tot}=\bar{F}\_{t,b}+\bar{F}\_{t,diss}](https://latex.codecogs.com/png.latex?%5Cbar%7BF%7D_%7Bt%2Ctot%7D%3D%5Cbar%7BF%7D_%7Bt%2Cb%7D%2B%5Cbar%7BF%7D_%7Bt%2Cdiss%7D "\bar{F}_{t,tot}=\bar{F}_{t,b}+\bar{F}_{t,diss}")
-
-![\bar{F}\_{n,tot}=\bar{F}\_{n,b}+\bar{F}\_{n,diss}](https://latex.codecogs.com/png.latex?%5Cbar%7BF%7D_%7Bn%2Ctot%7D%3D%5Cbar%7BF%7D_%7Bn%2Cb%7D%2B%5Cbar%7BF%7D_%7Bn%2Cdiss%7D "\bar{F}_{n,tot}=\bar{F}_{n,b}+\bar{F}_{n,diss}")
-
 ## Maxwell model
 
 Forces and moments which are acting at the time point
