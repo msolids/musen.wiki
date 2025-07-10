@@ -11,6 +11,7 @@
     -   [Package Generator](Package%20Generator)
     -   [Bonds Generator](Bonds%20Generator)
     -   [Geometries Editor](Geometries%20Editor)
+    -   [Scene Editor](Scene%20Editor)
 -   Analysis:
     -   [Agglomerates Analyzer](Agglomerates%20Analyzer)
     -   [Bonds Analyzer](Bonds%20Analyzer)
