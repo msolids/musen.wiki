@@ -141,7 +141,7 @@ If `MAX_DAMP_RATIO` ($`R`$) is set and $`(|\vec{F}_{t,diss}| > R \cdot |\vec{F}_
 ## Model Parameters
 
 - `CONSIDER_BREAKAGE` - Allow (`1`) or prohibit (`0`) the breakage of bonds.
-- `MAX_DAMP_RATIO` - The parameter limits the magnitude of the damping (viscous) force relative to the elastic (spring) force. For example, a value of `0.5` means the damping force will be capped at 50% of the elastic force magnitude. Set to `0` to disable capping.
+- `MAX_DAMP_RATIO` - The parameter limits the magnitude of the damping (viscous) force relative to the elastic (spring) force. This prevents the damping force from becoming unrealistically large, which could destabilize the simulation or produce nonphysical results. It ensures that the damping remains a correction, not the dominant force. For example, a value of `0.5` means the damping force will be capped at 50% of the elastic force magnitude. Set to `0` to disable capping.
 
 ---
 
