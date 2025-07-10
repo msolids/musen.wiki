@@ -6,7 +6,7 @@
         -   [Merge files](Files#merge-files)
         -   [Export as and import from
             text](Files#export-as-text-import-from-text)
-        -   [Text file format](Files#text-file-format)
+        -   [Text file format](TextFileFormat)
 -   Scene:
     -   [Package Generator](Package%20Generator)
     -   [Bonds Generator](Bonds%20Generator)
