@@ -64,7 +64,7 @@ and have the following format:
 
 **Information about boundary conditions:**
 
-28 \| Boundary conditions
+`28` `bEnabled` `bX bY bZ` `Xmin Ymin Zmin Xmax Ymax Zmax` `Vx Vy Vz`
 
 Information about anisotropy:
 
