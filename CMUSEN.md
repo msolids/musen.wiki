@@ -156,6 +156,20 @@ To override some values, the following options can be applied:
 | `VERLET_COEF`           | Value                                                          | Verlet coefficient value.                                                 |
 | `MIXTURE_PROPERTY`      | MixtureIndex FractionIndex CompoundKey Diameter NumberFraction | Changes existing mixtures.                                                |
 
+## Bonds Generation – `BONDS_GENERATOR` Component
+
+To generate solid bonds between existing particles, the `BONDS_GENERATOR` component can be used.  
+By default, all parameters defined in the source file (`SOURCE_FILE`) will be used.  
+To override some values, the following options can be applied:
+
+| Identifier              | Value                                                          | Comments                                                                                                                                  |
+|-------------------------|----------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|
+| `BOND_GEN_MATERIAL`     | GeneratorIndex Name/Key                                        | Name or key of the compound to use as bond material.                                                                                      |
+| `BOND_GEN_MINDIST`      | GeneratorIndex Distance \[m\]                                  | Minimum surface-to-surface distance between two particles to be bonded.                                                                   |
+| `BOND_GEN_MAXDIST`      | GeneratorIndex Distance \[m\]                                  | Maximum surface-to-surface distance between two particles to be bonded.                                                                   |
+| `BOND_GEN_DIAMETER`     | GeneratorIndex Diameter \[m\]                                  | Diameter of generated bonds.                                                                                                              |
+| `BOND_GEN_OVERLAY`      | GeneratorIndex `YES/NO`                                        | `NO` – at most one bond is created between any pair of particles. <br> `YES` – multiple bonds between the same particle pair are allowed. |
+
 ## Export Scene – `EXPORT_TO_TEXT` Component
 
 | Identifier                   | Value                                       | Comments                                                                                                                                                                                                       |
@@ -302,6 +316,21 @@ MIXTURE_PROPERTY     1 1 CG9ZE5YQBM 1.5e-3 0.4
 MIXTURE_PROPERTY     1 2 CG9ZE5YQBM 1.8e-3 0.3
 MIXTURE_PROPERTY     1 3 BWLPWOW76F 1.9e-3 0.2
 MIXTURE_PROPERTY     1 4 BWLPWOW76F 2.1e-3 0.1
+```
+
+### Bonds Generation
+
+In the example below, a generator with index `1` creates bonds of material `Glass` with a diameter of `1 µm` between every pair of particles whose surface-to-surface distance lies between `0` and `0.1 µm`.
+
+```plaintext
+SOURCE_FILE          D:\My simulations\initial.mdem
+RESULT_FILE          D:\My simulations\results.mdem
+COMPONENT            BONDS_GENERATOR
+BOND_GEN_MATERIAL    1 Cellulose
+BOND_GEN_MINDIST     1 0
+BOND_GEN_MAXDIST     1 1e-7
+BOND_GEN_DIAMETER    1 1e-6
+BOND_GEN_OVERLAY     1 NO
 ```
 
 ### Multiple Jobs in One Script
