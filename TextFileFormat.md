@@ -27,6 +27,7 @@ types of **main identifiers**:
 | 39         | Line with main description of package generator                                                    |
 | 40         | Line with additional configuration of package generator                                            |
 | 41         | Line with description of bonds generator                                                           |
+| 46         | Line with description of a dynamic (objects) generator                                             |
 
 Each line starting with the main identifier equal to **0** contains
 complete information about a particular physical object. This
@@ -86,6 +87,10 @@ static_friction 202 rolling_friction \|
 
 34 \| mixture_key mixture_name 0 compound diameter contact_diameter
 fraction 1 compound diameter contact_diameter fraction 2 …
+
+**Information about dynamic generators:**
+
+`46` `name` `active` `volumeKey` `maxIterations` `insideGeometries` `generateMixture` `mixtureKey` `agglomerateKey` `agglomerateScale` `partMatN [alias key]*N` `bondMatM [alias key]*M` `randomVelocity` `initVelocity` `velMagnitude` `startTime` `updateStep` `endTime` `rateType` `rateValue`
 
 Table 2. Description of properties.
 <textarea><table>
