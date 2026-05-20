@@ -112,6 +112,31 @@ Each parameter must be specified as a **pair**: the parameter name and its corre
 If you need to change a parameter, you need to set **all** model parameters.
 The `MODEL_XX_PARAMS` is **only considered** if the corresponding `MODEL_XX` is used in the script.
 
+### Dynamic generators
+
+Dynamic generators (runtime particle/agglomerate sources) are configured per generator by `DYN_GEN_*` keys.  
+`GeneratorIndex` is 1-based; if the index does not yet exist in the source file, an empty generator is created.  
+Keys applied only if specified — others stay as defined in the source `.mdem`.  
+Agglomerate generators require `AGGLOMERATES_DB` to be set in the same job.
+
+| Identifier               | Value                                                                     | Comments                                                                                                                                       |
+|--------------------------|---------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|
+| `DYN_GEN_VOLUME`         | GeneratorIndex Name/Key                                                   | Analysis volume where objects appear.                                                                                                          |
+| `DYN_GEN_INSIDE`         | GeneratorIndex `YES/NO`                                                   | Whether to generate objects inside real geometries.                                                                                            |
+| `DYN_GEN_MAX_ITERATIONS` | GeneratorIndex Value                                                      | Maximum placement attempts per update.                                                                                                         |
+| `DYN_GEN_MIXTURE`        | GeneratorIndex Name/Key                                                   | Mixture used when in mixture mode. Setting this switches the generator to mixture mode.                                                        |
+| `DYN_GEN_AGGLOMERATE`    | GeneratorIndex Name/Key                                                   | Agglomerate used when in agglomerate mode. Setting this switches the generator to agglomerate mode. Requires `AGGLOMERATES_DB` in the same job.|
+| `DYN_GEN_AGGLO_SCALE`    | GeneratorIndex Value                                                      | Agglomerate scale factor. Setting this switches the generator to agglomerate mode.                                                             |
+| `DYN_GEN_PART_MATERIAL`  | GeneratorIndex Alias Name/Key                                             | Agglomerate particle-material override: `alias` (as defined in the agglomerate) → compound name or key. Repeat the line per alias; additive.   |
+| `DYN_GEN_BOND_MATERIAL`  | GeneratorIndex Alias Name/Key                                             | Agglomerate bond-material override: `alias` (as defined in the agglomerate) → compound name or key. Repeat the line per alias; additive.       |
+| `DYN_GEN_VELOCITY`       | GeneratorIndex X Y Z                                                      | Fixed initial velocity of generated objects \[m/s\]. Setting this switches the generator to fixed-velocity mode.                               |
+| `DYN_GEN_VEL_MAGNITUDE`  | GeneratorIndex Value                                                      | Magnitude of random initial velocity \[m/s\]. Setting this switches the generator to random-velocity mode.                                     |
+| `DYN_GEN_START_TIME`     | GeneratorIndex Time                                                       | Time at which generation starts \[s\].                                                                                                         |
+| `DYN_GEN_END_TIME`       | GeneratorIndex Time                                                       | Time at which generation stops \[s\].                                                                                                          |
+| `DYN_GEN_UPDATE_STEP`    | GeneratorIndex Time                                                       | Interval between generation attempts \[s\].                                                                                                    |
+| `DYN_GEN_RATE_TYPE`      | GeneratorIndex `GENERATION_RATE` \| `OBJECTS_PER_STEP` \| `OBJECTS_TOTAL` | Interpretation of `DYN_GEN_RATE`. Unknown values fall back to `GENERATION_RATE`.                                                               |
+| `DYN_GEN_RATE`           | GeneratorIndex Value                                                      | Rate value (units depend on `DYN_GEN_RATE_TYPE`).                                                                                              |
+
 ## Packing Generation – `PACKAGE_GENERATOR` Component
 
 To generate particle packing, the `PACKAGE_GENERATOR` component can be used.  
@@ -211,6 +236,46 @@ MODEL_PP          ModelPPHertzMindlin
 MODEL_PW          ModelPWHertzMindlin
 MODEL_SB          ModelSBElastic
 MODEL_SB_PARAMS   CONSIDER_BREAKAGE 1 BIMODULARITY 1 COMPRESSIVE_BREAK 0
+```
+
+### Simulation With Dynamic Generators
+
+The example below runs a simulation with two dynamic generators:
+- Generator `1` drops particles of `Mixture0` into the `Inlet` analysis volume from `t = 0.01 s` to `t = 0.10 s`, at a steady rate of `5000` particles/s, with an initial downward velocity.
+- Generator `2` injects scaled-down copies of agglomerate `Noodle - Penne` into the `Funnel` volume once 0.05 s have passed, with two material-override entries.
+
+```plaintext
+SOURCE_FILE          D:\My simulations\initial.mdem
+RESULT_FILE          D:\My simulations\results.mdem
+COMPONENT            SIMULATOR
+AGGLOMERATES_DB      D:\My simulations\agglomerates.madb
+SIMULATION_STEP      2e-7
+SAVING_STEP          1e-3
+END_TIME             0.2
+EXT_ACCEL            0 0 -9.81
+
+DYN_GEN_VOLUME         1 Inlet
+DYN_GEN_MAX_ITERATIONS 1 50
+DYN_GEN_INSIDE         1 NO
+DYN_GEN_MIXTURE        1 Mixture0
+DYN_GEN_VELOCITY       1 0 0 -0.5
+DYN_GEN_START_TIME     1 0.01
+DYN_GEN_UPDATE_STEP    1 1e-3
+DYN_GEN_END_TIME       1 0.10
+DYN_GEN_RATE_TYPE      1 GENERATION_RATE
+DYN_GEN_RATE           1 5000
+
+DYN_GEN_VOLUME         2 Funnel
+DYN_GEN_AGGLOMERATE    2 Noodle - Penne
+DYN_GEN_AGGLO_SCALE    2 0.8
+DYN_GEN_PART_MATERIAL  2 PrimParticle Steel
+DYN_GEN_BOND_MATERIAL  2 Bonds Glass
+DYN_GEN_VEL_MAGNITUDE  2 0.2
+DYN_GEN_START_TIME     2 0.05
+DYN_GEN_UPDATE_STEP    2 5e-3
+DYN_GEN_END_TIME       2 0.20
+DYN_GEN_RATE_TYPE      2 OBJECTS_TOTAL
+DYN_GEN_RATE           2 200
 ```
 
 ### Packing Generation with Custom PSD
