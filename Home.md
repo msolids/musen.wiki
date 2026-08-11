@@ -32,7 +32,6 @@
         -   [JKR](JKR)
         -   [Hertz](Hertz)
         -   [Hertz-Mindlin](Hertz-Mindlin)
-        -   [Hertz-Mindlin linear cohesion](HertzMindlinLinearCohesion)
         -   [Popov-JKR](Popov-JKR)
         -   [Sintering](Sintering)
         -   [Heat Conduction](PPHeatConduction)
