@@ -4,10 +4,10 @@ Heat flow between colliding particles due to conduction.
 From <https://doi.org/10.1016/j.oceram.2021.100182>, Equation 6 - Equation 8.
 
 ```math
-\dot{Q}_{cond} = 2 R_{c} k f_{res,eff} \kappa_{eq} \left( T_{1} - T_{2} \right)
+\dot{Q}_{cond} = 2 a k f_{res,eff} \kappa_{eq} \left( T_{1} - T_{2} \right)
 ```
 ```math
-R_{c} = 2 \sqrt{R_{eq} \delta_{n}}
+a = 2 \sqrt{R_{eq} \delta_{n}}
 ```
 ```math
 f_{res,eff} = \begin{cases}
@@ -48,8 +48,8 @@ T_{1,2} = T_{1,2} + \frac{\dot{Q}_{1,2}}{C_{1,2} m_{1,2}} \Delta t_{sim}
 | $m_{1}$, $m_{2}$                 |                           | Particle masses \[kg\]                                         |
 | $`\dot{Q}_{1}`$, $`\dot{Q}_{2}`$ |                           | Particle heat flows \[W\]                                      |
 | $\dot{Q}_{cond}$                 |                           | Heat flow due to conduction \[W\]                              |
-| $R_{1}$, $R_{2}$                 |                           | particle radii \[m\]                                           |
-| $R_{c}$                          |                           | Contact radius \[m\]                                           |
+| $R_{1}$, $R_{2}$                 |                           | Particle contact radii \[m\]                                   |
+| $a$                              |                           | Radius of the contact area \[m\]                               |
 | $R_{eq}$                         |                           | Equivalent particle radius \[m\]                               |
 | $\Delta t_{sim}$                 |                           | Simulation time step \[s\]                                     |
 | $T_{1}$, $T_{2}$                 |                           | Particle temperatures \[K\]                                    |

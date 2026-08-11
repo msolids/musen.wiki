@@ -2,6 +2,12 @@
 
 ------------------------------------------------------------------------
 
+The normal overlap $\xi_n$ and the equivalent radius $R^*$ are calculated from
+the contact radii $r_{c,1}, r_{c,2}$ – the distance at which particles interact,
+which equals the particle radius unless set otherwise. Moments and rolling
+friction use the particle radii $r_1, r_2$, which carry the mass and the moment
+of inertia.
+
 ## Velocities
 
 ```math
@@ -23,7 +29,7 @@
 ```
 
 ```math
-R^* = \frac{r_1 \cdot r_2}{r_1 + r_2}
+R^* = \frac{r_{c,1} \cdot r_{c,2}}{r_{c,1} + r_{c,2}}
 ```
 
 ```math
@@ -71,11 +77,13 @@ k_t = 8 \cdot G^* \cdot \sqrt{R^* \xi_n }
 ```
 
 if
+
 ```math
 |\bar F_t| > \mu_{sl}\cdot |\bar F_n |
 ```
 
 then
+
 ```math
 \bar F_t = \mu_{sl} \cdot |\bar F_n | \cdot  \frac{\bar F_t}{|\bar F_t|}
 ```
@@ -129,6 +137,7 @@ then
 | $O_1, O_2$                                             | Centers of contact partners \[m\]                          |
 | $R^*$                                                                 | Equivalent radius \[m\]                                    |
 | $r_1, r_2$                                             | Particle radii \[m\]                                       |
+| $r_{c,1}, r_{c,2}$                                     | Particle contact radii \[m\]                               |
 | $\bar r_c$                                                   | Contact vector \[m\]                                       |
 | $\bar r_n$                                                   | Normalized contact vector \[-\]                            |
 | $\bar v_{rel}$                                  | Relative velocity \[m/s\]                                  |

@@ -4,10 +4,16 @@
 
 This is soft-sphere model which is used to calculate particle-particle
 or particle wall contact. In both cases calculations are similar,
-however, when particle-wall contact is calculated, then particle radius
-and mass are considered as equivalent radius
+however, when particle-wall contact is calculated, then particle contact
+radius and mass are considered as equivalent radius
 $R^*$ and mass
 $M^*$.
+
+The normal overlap $\xi_n$ and the equivalent radius $R^*$ are calculated from
+the contact radii $r_{c,1}, r_{c,2}$ – the distance at which particles interact,
+which equals the particle radius unless set otherwise. Moments and rolling
+friction use the particle radii $r_1, r_2$, which carry the mass and the moment
+of inertia.
 
 ## Velocities
 
@@ -30,7 +36,7 @@ $M^*$.
 ```
 
 ```math
-R^* = \frac{r_1 \cdot r_2}{r_1 + r_2}
+R^* = \frac{r_{c,1} \cdot r_{c,2}}{r_{c,1} + r_{c,2}}
 ```
 
 ```math
@@ -44,7 +50,7 @@ E^*=\left(\frac{1-\nu^2_1}{E_1}+\frac{1-\nu^2_2}{E_2}\right)^{-1}
 ## Normal force
 
 ```math
-\xi_n = r_1 + r_2 - |O_2 - O_1|
+\xi_n = r_{c,1} + r_{c,2} - |O_2 - O_1|
 ```
 
 ```math
@@ -86,11 +92,13 @@ k_t=8\cdot G^*\cdot\sqrt{R^*\cdot\xi_n}
 ```
 
 if
+
 ```math
 |\bar F_t| > \mu_{sl}\cdot |\bar F_n |
 ```
 
 then
+
 ```math
 \bar F_t = \mu_{sl} \cdot |\bar F_n | \cdot \frac{\bar F_t}{|\bar F_t|}
 ```
@@ -153,6 +161,7 @@ then
 | $\bar v_{rel}$                                  | Relative velocity \[m/s\]                                      |
 | $\bar v_1, \bar v_2$  | Velocities of contact partners \[m/s\]                         |
 | $r_1, r_2$                                             | Particle radii \[m\]                                           |
+| $r_{c,1}, r_{c,2}$                                     | Particle contact radii \[m\]                                   |
 | $\Delta\bar\xi_t$                            | Increment of tangential displacement in the current step \[m\] |
 | $\mu_{ro}, \mu_{sl}$ | Coefficient of rolling friction and sliding friction \[-\]     |
 | $\xi_n$                                                              | Normal overlap \[m\]                                           |

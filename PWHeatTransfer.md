@@ -6,10 +6,10 @@ Heat flow between colliding particle and wall.
 \dot{Q} = h A f_{res} \left( T_{w} - T_{p} \right)
 ```
 ```math
-A = \pi R_{c}^{2}
+A = \pi a^{2}
 ```
 ```math
-R_{c} = \sqrt{R_{p} \delta_{n}}
+a = \sqrt{R_{p} \delta_{n}}
 ```
 
 Integration of heat is done as:
@@ -30,8 +30,8 @@ T_{p} = T_{p} + \frac{\dot{Q}_{p}}{C_{p} m_{p}} \Delta t_{sim}
 | $m_{p}$          |                           | Particle mass \[kg\]                                           |
 | $\dot{Q}$        |                           | Heat flow due to heat exchange \[W\]                           |
 | $`\dot{Q}_{p}`$  |                           | Particle heat flow \[W\]                                       |
-| $R_{c}$          |                           | Contact radius \[m\]                                           |
-| $R_{p}$          |                           | Particle radius \[m\]                                          |
+| $a$              |                           | Radius of the contact area \[m\]                               |
+| $R_{p}$          |                           | Particle contact radius \[m\]                                  |
 | $\Delta t_{sim}$ |                           | Simulation time step \[s\]                                     |
 | $T_{p}$          |                           | Particle temperature \[K\]                                     |
 | $T_{w}$          | WALL_TEMPERATURE          | Wall temperature \[K\]                                         |

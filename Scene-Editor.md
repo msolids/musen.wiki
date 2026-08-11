@@ -46,5 +46,5 @@ A rule of thumb is to use at least 10 times the `Max particle radius` as the gap
 ## Other
 
 - **Consider particles anisotropy** – If enabled, tracks the orientation of particles.
-- **Contact radius of particles differs from their radius** – If enabled, the distance at which particles interact may differ from their physical radius.
+- **Contact radius of particles differs from their radius** – If enabled, the distance at which particles interact may differ from their physical radius. The contact radius determines contact detection, the normal overlap and the contact stiffness. The physical radius carries the mass and the moment of inertia, and is used for moments and rolling friction.
 - **Reset initial bond length** – Set the initial length of solid bonds to their current actual length.
