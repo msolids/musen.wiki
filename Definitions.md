@@ -31,8 +31,8 @@ or agglomerates (new objects can appear on the scene).
 All particles which are not situated in this volume or leave this volume
 (due collision, contacts, etc.) are removed from the scene and will not
 calculated further. Therefore, the simulation domain should be defined
-to be large enough. However, increase of simulation domain leads to the
-increase of time needed for calculations.
+to be large enough. The size of the domain itself does not affect the
+calculation time, only the number of objects which remain active in it.
 
 **Collision** – occurs during the contact of different physical objects
 with each other on the scene.

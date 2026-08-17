@@ -16,15 +16,15 @@ To avoid time-consuming memory reallocation on the GPU during each iteration, me
 As a result, for very large systems, **Verlet distance** will be limited by available GPU memory.
 The **Verlet distance** is calculated as the product of the minimum particle radius in the system and the **Verlet coefficient**.
 To reduce computational costs and avoid checking all object pairs, the **Linked-cell algorithm** is used.
-The simulation domain is divided into cubic cells and particles are placed in them based on position.
-The cell size depends on the maximum particle radius and is limited by the **Max cells number**.
+The region occupied by particles is divided into cubic cells and particles are placed in them based on position.
+The cell size depends on the maximum particle radius and the **Verlet distance**, and is increased if needed to keep the total number of cells within the **Max cells number**.
 To find possible contacts, only objects in the current and adjacent cells are considered.
 The efficiency of this method can degrade in systems with a wide particle size distribution.
 To improve performance, a multigrid approach is used, applying multiple grid levels with different cell sizes.
 This avoids checking small particles on coarse grids.
 For more details, see [1].
 
-- **Max cells number** – Maximum allowed number of cells per direction for the **Linked-cell algorithm**.
+- **Max cells number** – The total number of cells of the **Linked-cell algorithm** is limited to the cube of this value.
 - **Verlet coefficient** – Multiplier for minimum particle radius to calculate Verlet distance.
 - **Auto adjust Verlet distance** – If enabled, the Verlet distance is automatically tuned during simulation for optimal speed.
 
