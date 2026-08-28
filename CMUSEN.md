@@ -112,6 +112,31 @@ Each parameter must be specified as a **pair**: the parameter name and its corre
 If you need to change a parameter, you need to set **all** model parameters.
 The `MODEL_XX_PARAMS` is **only considered** if the corresponding `MODEL_XX` is used in the script.
 
+### Geometry motion
+
+The motion of a real geometry defined in the source file can be overridden per geometry.
+`Geometry` is either the name of the geometry or its 0-based index in the scene.
+The first key given for a geometry discards all motion intervals it had in the source file; further keys of the same type for the same geometry append additional intervals.
+
+| Identifier                   | Value                                                                | Comments                                                                                                                                                                                                                                                                    |
+|------------------------------|----------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `GEOMETRY_MOTION_TIME`       | Geometry TimeBeg TimeEnd Vx Vy Vz Wx Wy Wz Cx Cy Cz                  | Time-dependent motion interval: the geometry moves with translational velocity `Vx Vy Vz` \[m/s\] and rotational velocity `Wx Wy Wz` \[rad/s\] around the point `Cx Cy Cz` \[m\] while `TimeBeg` ≤ *t* ≤ `TimeEnd` \[s\]. There is no interpolation between intervals.      |
+| `GEOMETRY_MOTION_FORCE`      | Geometry ForceLimit `MIN`\|`MAX` Vx Vy Vz Wx Wy Wz Cx Cy Cz Dx Dy Dz | Force-dependent motion interval: the geometry moves with the given velocities until the sensed force leaves the limit (`MAX` – until it exceeds `ForceLimit`, `MIN` – until it falls below), then the next interval takes over. After the last interval the geometry stops. |
+| `GEOMETRY_MOTION_CONST_FORCE`| Geometry ForceLimit `MIN`\|`MAX` Vx Vy Vz Wx Wy Wz Cx Cy Cz Dx Dy Dz | Constant-force motion: the geometry advances with the given velocities while the sensed force stays within the limit and reverses both velocities as soon as it leaves it, thus holding the sensed force at about `ForceLimit`. Only one interval per geometry is used.     |
+
+The **sensed force** is the total force acting on all walls of the geometry, projected onto the force direction `Dx Dy Dz`. 
+It is a signed projection, so `1 0 0` and `-1 0 0` describe opposite controllers. 
+The vector is normalized internally, so only its orientation matters, and it need not be axis-aligned. 
+The direction is a required argument of both keys; if it is missing or given as `0 0 0`, it falls back to `0 0 1`, i.e. the *Z*-component of the total force. 
+
+**Example:** a piston that feeds a bed along +*X* with a constant force of 5 N, sensing the force along *X*:
+
+```plaintext
+GEOMETRY_MOTION_CONST_FORCE Piston 5 MAX 0.01 0 0 0 0 0 0 0 0 1 0 0
+```
+
+The piston advances with 0.01 m/s while the *X*-force on it is below 5 N and retreats with -0.01 m/s as soon as it exceeds 5 N.
+
 ### Dynamic generators
 
 Dynamic generators (runtime particle/agglomerate sources) are configured per generator by `DYN_GEN_*` keys.  
