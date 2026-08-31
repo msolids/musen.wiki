@@ -58,14 +58,16 @@ In the geometries editor following parameters can be specified:
     be defined.
 -   **Force-dependent velocity:** instead of time points, the velocity intervals are switched by the force acting on the geometry. 
     Each interval defines a force limit, whether this limit is a `MIN` or a `MAX` value, and the translational and rotational velocities to apply. 
-	The geometry moves with the velocities of the current interval until the sensed force leaves the limit, then the next interval takes over; after the last interval the geometry stops.
+    The geometry moves with the velocities of the current interval until the sensed force leaves the limit, then the next interval takes over; after the last interval the geometry stops.
 -   **Constant force:** a single interval is used. 
     The geometry moves with the defined velocities while the sensed force stays within the limit, and both velocities are reversed as soon as it leaves the limit. 
-	The geometry therefore oscillates around the force limit and holds an approximately constant load on the bed.
--   **Force direction:** for both force-based motion types, the sensed force is the total force acting on all walls of the geometry, projected onto this direction. 
+    The geometry therefore oscillates around the force limit and holds an approximately constant load on the bed.
+-   **Cyclic force:** the same single-interval constant-force press, but the geometry returns to its start position after each stroke. 
+    Once the geometry has traveled the **stroke length** along the force direction, it jumps back within one time step to the position where the stroke started and presses again. 
+-   **Force direction:** for all force-based motion types, the sensed force is the total force acting on all walls of the geometry, projected onto this direction. 
     Only the orientation matters – the vector is normalized internally. 
-	The default is `0 0 1`, i.e. the Z-component of the total force. 
-	Set it to the axis the geometry actually works along, e.g. `1 0 0` for a piston that feeds a bed in X-direction. 
+    The default is `0 0 1`, i.e. the Z-component of the total force. 
+    Set it to the axis the geometry actually works along, e.g. `1 0 0` for a piston that feeds a bed in X-direction. 
 
 <figure>
 <a href="media/scene/objectcenter.png" target="_blank">
